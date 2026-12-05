@@ -56,7 +56,7 @@ def test_pagamento_aprovado_emite_ingressos_e_envia_contrato_correto(checkout, c
     req = responses.calls[0].request
     corpo = json.loads(req.body)
     assert req.headers["Authorization"] == "Bearer TEST-token-simulado-aula"
-    assert "X-Idempotency-Key" in req.headers
+    assert req.headers["X-Idempotency-Key"] == pedido.id  # repetir o mesmo pedido não cobra duas vezes
     assert corpo["transaction_amount"] == 120.00
     assert corpo["payer"]["identification"] == {"type": "CPF", "number": torcedor.cpf}
     assert corpo["external_reference"] == pedido.id

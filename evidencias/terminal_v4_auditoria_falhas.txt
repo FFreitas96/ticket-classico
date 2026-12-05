@@ -1,0 +1,20 @@
+......F..........FFsss...........................x.............................................                [100%]
+====================================================== FAILURES ======================================================
+E   AssertionError: assert '98ab2827-793...-71c1383048ab' == 'PED-0043475F'
+      
+      - PED-0043475F
+      + 98ab2827-793d-48ca-bf03-71c1383048ab
+/home/claude/ticket-classico/tests/integration/test_checkout_mercadopago.py:59: AssertionError: assert '98ab2827-793...-71c1383048ab' == 'PED-0043475F'
+E   Failed: DID NOT RAISE CotaMeiaEsgotadaError
+/home/claude/ticket-classico/tests/integration/test_fluxo_venda.py:110: Failed: DID NOT RAISE CotaMeiaEsgotadaError
+E   Failed: DID NOT RAISE LimitePorCpfExcedidoError
+/home/claude/ticket-classico/tests/integration/test_fluxo_venda.py:126: Failed: DID NOT RAISE LimitePorCpfExcedidoError
+============================================== short test summary info ===============================================
+SKIPPED [1] tests/integration/test_sandbox_mercadopago.py:23: defina MP_ACCESS_TOKEN com credenciais de teste para rodar no sandbox
+SKIPPED [1] tests/integration/test_sandbox_mercadopago.py:29: defina MP_ACCESS_TOKEN com credenciais de teste para rodar no sandbox
+SKIPPED [1] tests/integration/test_sandbox_mercadopago.py:33: defina MP_ACCESS_TOKEN com credenciais de teste para rodar no sandbox
+XFAIL tests/unit/test_carrinho.py::test_tipos_de_meia_para_pcd[acompanhante-pcd-pendente] - meia do acompanhante de PcD ainda não implementada
+FAILED tests/integration/test_checkout_mercadopago.py::test_pagamento_aprovado_emite_ingressos_e_envia_contrato_correto
+FAILED tests/integration/test_fluxo_venda.py::test_dois_carrinhos_simultaneos_nao_ultrapassam_a_cota_de_meia - Fail...
+FAILED tests/integration/test_fluxo_venda.py::test_dois_carrinhos_do_mesmo_cpf_nao_ultrapassam_o_limite - Failed: D...
+3 failed, 88 passed, 3 skipped, 1 xfailed in 4.01s

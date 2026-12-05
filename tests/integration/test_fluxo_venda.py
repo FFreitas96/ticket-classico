@@ -91,3 +91,40 @@ def test_finalizar_carrinho_vazio_nao_chama_gateway(jogo, torcedor, repositorio,
     with pytest.raises(CarrinhoVazioError):
         checkout.finalizar_compra(Carrinho(jogo, torcedor, repositorio, relogio=relogio), "tok")
     gateway.criar_pagamento.assert_not_called()
+
+
+# ---------- encontrados na auditoria: regras revalidadas no pagamento ----------
+def test_dois_carrinhos_simultaneos_nao_ultrapassam_a_cota_de_meia(criar_jogo, novo_cpf, relogio, gateway):
+    from ticketclassico.repositorio import RepositorioEmMemoria
+    jogo = criar_jogo(sol=5, sombra=0, cadeira=0)  # cota = 2 meias
+    repo = RepositorioEmMemoria()
+    repo.adicionar_jogo(jogo)
+    checkout = CheckoutService(gateway, repo)
+    # Arrange: os dois carrinhos são montados ANTES de qualquer pagamento
+    c1 = Carrinho(jogo, Torcedor("A", novo_cpf(), "a@t.com"), repo, relogio=relogio)
+    c2 = Carrinho(jogo, Torcedor("B", novo_cpf(), "b@t.com"), repo, relogio=relogio)
+    c1.adicionar("Arquibancada Sol", TipoIngresso.MEIA_ESTUDANTE, 2)
+    c2.adicionar("Arquibancada Sol", TipoIngresso.MEIA_ESTUDANTE, 2)
+    # Act
+    checkout.finalizar_compra(c1, "tok")
+    with pytest.raises(CotaMeiaEsgotadaError):
+        checkout.finalizar_compra(c2, "tok")
+    # Assert: só a 1ª compra foi cobrada e os lugares da 2ª não ficaram presos
+    assert jogo.meias_lei_vendidas == 2
+    assert gateway.criar_pagamento.call_count == 1
+    assert jogo.setores["Arquibancada Sol"].assentos_livres() == 3
+
+
+def test_dois_carrinhos_do_mesmo_cpf_nao_ultrapassam_o_limite(jogo, torcedor, repositorio, relogio, checkout, gateway):
+    # Arrange
+    c1 = Carrinho(jogo, torcedor, repositorio, relogio=relogio)
+    c2 = Carrinho(jogo, torcedor, repositorio, relogio=relogio)
+    c1.adicionar("Arquibancada Sol", TipoIngresso.INTEIRA, 4)
+    c2.adicionar("Arquibancada Sombra", TipoIngresso.INTEIRA, 4)
+    # Act
+    checkout.finalizar_compra(c1, "tok")
+    with pytest.raises(LimitePorCpfExcedidoError):
+        checkout.finalizar_compra(c2, "tok")
+    # Assert
+    assert repositorio.ingressos_comprados(jogo.id, torcedor.cpf) == 4
+    assert gateway.criar_pagamento.call_count == 1
