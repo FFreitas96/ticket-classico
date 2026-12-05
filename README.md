@@ -31,7 +31,7 @@ pytest tests/e2e --headed          # idem, mostrando o navegador
 pytest --cov=ticketclassico --cov-report=term-missing   # tudo + cobertura
 
 # opcional: contrato com o SANDBOX REAL do Mercado Pago (credenciais de TESTE)
-MP_ACCESS_TOKEN=TEST-xxxx pytest -m sandbox
+MP_ACCESS_TOKEN=APP_USR-xxxx pytest -m sandbox         # Windows: $env:MP_ACCESS_TOKEN="APP_USR-xxxx"; pytest -m sandbox
 ```
 
 ## Estrutura

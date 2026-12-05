@@ -1,0 +1,56 @@
+(.venv) PS C:\Users\felip\OneDrive\Desktop\ticket-classico> pytest --cov=ticketclassico --cov-report=term-missing
+=============================================================== test session starts ================================================================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\felip\OneDrive\Desktop\ticket-classico
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, playwright-0.10.0
+collected 93 items                                                                                                                                  
+
+tests\e2e\test_compra_ui.py ......                                                                                                            [  6%]
+tests\integration\test_checkout_mercadopago.py .....                                                                                          [ 11%]
+tests\integration\test_fluxo_venda.py ......                                                                                                  [ 18%]
+tests\integration\test_sandbox_mercadopago.py ..x                                                                                             [ 21%]
+tests\integration\test_web_backend.py .....                                                                                                   [ 26%]
+tests\unit\test_carrinho.py ......................x                                                                                           [ 51%]
+tests\unit\test_elegibilidade_meia.py ..............                                                                                          [ 66%]
+tests\unit\test_jogo.py ......                                                                                                                [ 73%]
+tests\unit\test_precificacao.py ............                                                                                                  [ 86%]
+tests\unit\test_validador_cpf.py .............                                                                                                [100%]
+
+================================================================= warnings summary =================================================================
+tests/e2e/test_compra_ui.py::test_lista_de_jogos_mostra_vendas_abertas_e_futuras[chromium]
+  C:\Users\felip\OneDrive\Desktop\ticket-classico\.venv\Lib\site-packages\_pytest\fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'base_url' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================================================== tests coverage ==================================================================
+_________________________________________________ coverage: platform win32, python 3.11.9-final-0 __________________________________________________
+
+Name                                       Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------
+src\ticketclassico\__init__.py                 0      0   100%
+src\ticketclassico\carrinho.py                57      0   100%
+src\ticketclassico\checkout_service.py        48      0   100%
+src\ticketclassico\config.py                   7      0   100%
+src\ticketclassico\excecoes.py                22      0   100%
+src\ticketclassico\formatacao.py               3      0   100%
+src\ticketclassico\gateway_simulado.py        10      0   100%
+src\ticketclassico\mercadopago_client.py      26      2    92%   36-37
+src\ticketclassico\modelos.py                106      0   100%
+src\ticketclassico\precificacao.py            34      0   100%
+src\ticketclassico\repositorio.py             29      0   100%
+src\ticketclassico\validadores.py             20      0   100%
+src\ticketclassico\web\__init__.py             0      0   100%
+src\ticketclassico\web\app.py                 47      1    98%   68
+------------------------------------------------------------------------
+TOTAL                                        409      3    99%
+============================================================= short test summary info ==============================================================
+XFAIL tests/integration/test_sandbox_mercadopago.py::test_sandbox_oferece_pix - PIX só aparece se a conta tiver chave PIX cadastrada
+XFAIL tests/unit/test_carrinho.py::test_tipos_de_meia_para_pcd[acompanhante-pcd-pendente] - meia do acompanhante de PcD ainda não implementada
+===================================================== 91 passed, 2 xfailed, 1 warning in 7.57s =====================================================
+(.venv) PS C:\Users\felip\OneDrive\Desktop\ticket-classico> 
