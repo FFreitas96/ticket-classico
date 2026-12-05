@@ -13,4 +13,4 @@ tests/e2e/test_compra_ui.py::test_cartao_sem_saldo_recusa_pagamento[chromium] PA
 tests/e2e/test_compra_ui.py::test_limite_de_4_ingressos_por_cpf[chromium] PASSED                               [ 83%]
 tests/e2e/test_compra_ui.py::test_meia_idoso_recusada_para_59_anos[chromium] PASSED                            [100%]
 
-================================================= 6 passed in 3.00s ==================================================
+================================================= 6 passed in 3.01s ==================================================
