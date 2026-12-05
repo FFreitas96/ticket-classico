@@ -1,7 +1,26 @@
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Caches e artefatos do Python e dos testes
 __pycache__/
+*.py[cod]
 .pytest_cache/
 .coverage
 htmlcov/
-*.pyc
-.venv/
+test-results/
+
+# IDEs e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Credenciais e variáveis de ambiente
 .env
+*.pem
+*.key
+
+# Pacotes do Git usados para transferir o histórico
+*.bundle

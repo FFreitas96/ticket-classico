@@ -14,7 +14,13 @@ from ticketclassico.excecoes import (
     SetorInexistenteError,
     VendasFechadasError,
 )
-from ticketclassico.modelos import Ingresso, Pedido, StatusPedido, TipoIngresso, Torcedor
+from ticketclassico.modelos import (
+    Ingresso,
+    Pedido,
+    StatusPedido,
+    TipoIngresso,
+    Torcedor,
+)
 
 INTEIRA = TipoIngresso.INTEIRA
 MEIA = TipoIngresso.MEIA_ESTUDANTE

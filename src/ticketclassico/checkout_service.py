@@ -4,13 +4,13 @@ from __future__ import annotations
 import uuid
 
 from ticketclassico.carrinho import LIMITE_POR_CPF, Carrinho
-from ticketclassico.formatacao import formatar_brl
 from ticketclassico.excecoes import (
     CarrinhoVazioError,
     CotaMeiaEsgotadaError,
     GatewayIndisponivelError,
     LimitePorCpfExcedidoError,
 )
+from ticketclassico.formatacao import formatar_brl
 from ticketclassico.modelos import Ingresso, Pedido, StatusPedido
 from ticketclassico.validadores import mascarar_cpf, somente_digitos
 
@@ -109,5 +109,8 @@ class CheckoutService:
             f"Status: {pedido.status.value}",
             f"Total: {formatar_brl(pedido.valor_total)}",
         ]
-        linhas += [f"  {i.setor} - assento {i.assento} - {i.tipo.rotulo} - {formatar_brl(i.valor)}" for i in pedido.ingressos]
+        linhas += [
+            f"  {i.setor} - assento {i.assento} - {i.tipo.rotulo} - {formatar_brl(i.valor)}"
+            for i in pedido.ingressos
+        ]
         return "\n".join(linhas)

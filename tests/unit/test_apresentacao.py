@@ -4,9 +4,14 @@ from datetime import timedelta
 
 import pytest
 
-from ticketclassico.modelos import Ingresso, Setor, TipoIngresso
-from ticketclassico.web.apresentacao import disponibilidade_setor, escudo, qr_svg, situacao
 from tests.conftest import AGORA
+from ticketclassico.modelos import Ingresso, Setor, TipoIngresso
+from ticketclassico.web.apresentacao import (
+    disponibilidade_setor,
+    escudo,
+    qr_svg,
+    situacao,
+)
 
 
 def ocupar(jogo, livres_por_setor):
@@ -16,13 +21,16 @@ def ocupar(jogo, livres_por_setor):
     return jogo
 
 
+SOL, SOMBRA, CADEIRA = "Arquibancada Sol", "Arquibancada Sombra", "Cadeira Coberta"
+
+
 @pytest.mark.parametrize(
     "livres, selo",
     [
-        pytest.param({"Arquibancada Sol": 10, "Arquibancada Sombra": 10, "Cadeira Coberta": 5}, "Vendas abertas", id="tudo-livre"),
-        pytest.param({"Arquibancada Sol": 3, "Arquibancada Sombra": 1, "Cadeira Coberta": 0}, "Vendas abertas", id="4-de-25-livres-16pct-acima-do-limite"),
-        pytest.param({"Arquibancada Sol": 3, "Arquibancada Sombra": 0, "Cadeira Coberta": 0}, "Últimos ingressos", id="3-de-25-livres-12pct"),
-        pytest.param({"Arquibancada Sol": 0, "Arquibancada Sombra": 0, "Cadeira Coberta": 0}, "Esgotado", id="esgotado"),
+        pytest.param({SOL: 10, SOMBRA: 10, CADEIRA: 5}, "Vendas abertas", id="tudo-livre"),
+        pytest.param({SOL: 3, SOMBRA: 1, CADEIRA: 0}, "Vendas abertas", id="4-de-25-livres-16pct-acima-do-limite"),
+        pytest.param({SOL: 3, SOMBRA: 0, CADEIRA: 0}, "Últimos ingressos", id="3-de-25-livres-12pct"),
+        pytest.param({SOL: 0, SOMBRA: 0, CADEIRA: 0}, "Esgotado", id="esgotado"),
     ],
 )
 def test_selo_conforme_lugares_livres(criar_jogo, livres, selo):

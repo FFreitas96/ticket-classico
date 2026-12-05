@@ -4,9 +4,9 @@ from datetime import timedelta
 
 import pytest
 
+from tests.conftest import INICIO_JOGO
 from ticketclassico.excecoes import AberturaVendasInvalidaError, CapacidadeEsgotadaError
 from ticketclassico.modelos import Setor
-from tests.conftest import INICIO_JOGO
 
 
 @pytest.mark.parametrize(

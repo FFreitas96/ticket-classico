@@ -6,11 +6,20 @@ Sistema web simples de venda de ingressos (Flask) com regras de meia-entrada, li
 assentos numerados e pagamento pelo Mercado Pago, acompanhado de uma suíte de testes
 **unitários**, **de integração** e **de interface (Playwright)**.
 
+## Tecnologias
+
+- **Python 3.10+** e **Flask** (aplicação web, templates Jinja)
+- **pytest**, **pytest-cov** e **pytest-playwright** (testes e cobertura)
+- **responses** e **unittest.mock** (simulação da API HTTP e mocks)
+- **Playwright** (testes de interface no navegador)
+- **requests** (API de pagamentos do Mercado Pago) e **segno** (QR Code dos ingressos)
+- HTML, CSS e JavaScript próprios, sem frameworks; fontes Chakra Petch e Inter (licença OFL) embutidas
+
 ## Como rodar
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate          # Windows (PowerShell): .venv\Scripts\Activate.ps1
 pip install -r requirements.txt     # versões fixas (as mesmas validadas no Windows da equipe)
 playwright install chromium        # só na primeira vez (navegador dos testes de interface)
 
@@ -56,7 +65,7 @@ src/ticketclassico/
     templates/          páginas Jinja (início, jogo com mapa e checkout, ingressos)
     static/             CSS, JavaScript e fontes embutidas (Chakra Petch e Inter, licença OFL)
 tests/
-  unit/                 5 arquivos, testes parametrizados (inclusive via CSV)
+  unit/                 6 arquivos, testes parametrizados (inclusive via CSV)
   integration/          checkout x Mercado Pago, fluxo bottom-up, web x backend, sandbox opcional
   e2e/                  Playwright
 evidencias/             prints gerados pelos testes
