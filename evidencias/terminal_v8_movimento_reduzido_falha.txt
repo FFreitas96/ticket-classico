@@ -1,0 +1,18 @@
+F                                                                                                              [100%]
+====================================================== FAILURES ======================================================
+E   AssertionError: assert ['0', '0', '0'] == ['1', '1', '1']
+      
+      At index 0 diff: '0' != '1'
+      Use -v to get more diff
+------------------------------------------------- Captured log call --------------------------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [05/Dec/2026 15:45:23] "GET / HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [05/Dec/2026 15:45:23] "GET /static/css/app.css HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [05/Dec/2026 15:45:23] "GET /static/js/app.js HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [05/Dec/2026 15:45:23] "GET /static/fonts/inter-latin-wght-normal.woff2 HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [05/Dec/2026 15:45:23] "GET /static/fonts/chakra-petch-latin-600-normal.woff2 HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [05/Dec/2026 15:45:23] "GET /static/fonts/chakra-petch-latin-700-normal.woff2 HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [05/Dec/2026 15:45:23] "GET /static/fonts/chakra-petch-latin-500-normal.woff2 HTTP/1.1" 200 -
+/home/claude/ticket-classico/tests/e2e/test_compra_ui.py:138: AssertionError: assert ['0', '0', '0'] == ['1', '1', '1']
+============================================== short test summary info ===============================================
+FAILED tests/e2e/test_compra_ui.py::test_destaque_aparece_na_hora_com_movimento_reduzido[chromium] - AssertionError...
+1 failed, 11 deselected in 1.23s

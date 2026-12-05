@@ -126,3 +126,13 @@ def test_ingresso_pago_tem_qr_code_e_abre_ampliado(page: Page, servidor):
     ampliado = page.get_by_role("dialog", name="Ingresso ampliado")
     expect(ampliado).to_be_visible()
     expect(ampliado.locator("svg.segno")).to_be_visible()
+
+
+def test_destaque_aparece_na_hora_com_movimento_reduzido(page: Page, servidor):
+    """O navegador dos testes pede movimento reduzido: o placar não pode ficar invisível esperando animação."""
+    page.goto(servidor)
+
+    opacidades = page.locator(".placar-mandante, .placar-x, .placar-visitante").evaluate_all(
+        "els => els.map(e => getComputedStyle(e).opacity)")
+
+    assert opacidades == ["1", "1", "1"]
