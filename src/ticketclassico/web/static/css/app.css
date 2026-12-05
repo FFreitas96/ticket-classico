@@ -334,5 +334,8 @@ button, input, select { font: inherit; color: inherit; }
   .legenda-lugares { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  /* sem atraso: com movimento reduzido nada pode ficar invisível esperando uma animação começar */
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  /* as entradas do destaque começam invisíveis: com movimento reduzido elas simplesmente não animam */
+  .placar-mandante, .placar-visitante, .placar-x, .hero-luzes, .checkout[open], .ingresso-ampliado[open] { animation: none !important; }
 }
