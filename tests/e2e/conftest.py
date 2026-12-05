@@ -12,7 +12,9 @@ EVIDENCIAS = Path(__file__).resolve().parents[2] / "evidencias"
 
 @pytest.fixture(scope="session")
 def browser_context_args(browser_context_args):
-    return {**browser_context_args, "locale": "pt-BR", "viewport": {"width": 1100, "height": 800}}
+    # movimento reduzido: as animações terminam na hora (prints fiéis) e a preferência de acessibilidade é exercitada
+    return {**browser_context_args, "locale": "pt-BR", "viewport": {"width": 1100, "height": 800},
+            "reduced_motion": "reduce"}
 
 
 @pytest.fixture(scope="session")
