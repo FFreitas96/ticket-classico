@@ -30,4 +30,7 @@ def evidencia(page, request):
     """Ao fim de cada teste, salva um print da tela em evidencias/ (seção 9 do relatório)."""
     yield
     EVIDENCIAS.mkdir(exist_ok=True)
-    page.screenshot(path=EVIDENCIAS / f"e2e_{request.node.originalname}.png", full_page=True)
+    janela_aberta = page.locator("dialog[open]").count() > 0  # com janela aberta, o print da tela visível fica mais fiel
+    if janela_aberta:
+        page.wait_for_timeout(400)  # espera a animação de abertura terminar
+    page.screenshot(path=EVIDENCIAS / f"e2e_{request.node.originalname}.png", full_page=not janela_aberta)
