@@ -1,0 +1,11 @@
+preco_inteira,tipo,socio,esperado,descricao
+40.00,INTEIRA,False,40.00,inteira-sem-socio
+40.00,INTEIRA,True,32.00,inteira-socio-20pct
+40.00,MEIA_ESTUDANTE,False,20.00,meia-estudante
+40.00,MEIA_ESTUDANTE,True,20.00,meia-nao-cumula-com-socio
+60.00,MEIA_PCD,False,30.00,meia-pcd
+60.00,MEIA_JOVEM_BAIXA_RENDA,False,30.00,meia-jovem
+100.00,MEIA_IDOSO,True,50.00,meia-idoso-socio-nao-cumula
+45.00,MEIA_ESTUDANTE,False,22.50,meia-de-valor-impar
+37.90,INTEIRA,True,30.32,socio-centavos
+0.05,MEIA_ESTUDANTE,False,0.03,arredonda-meio-centavo-para-cima

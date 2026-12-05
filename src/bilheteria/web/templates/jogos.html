@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Próximos jogos</h1>
+{% for jogo in jogos %}
+<div class="card" data-testid="jogo-{{ jogo.id }}">
+  <h2>{{ jogo.descricao }}</h2>
+  <div class="muted">{{ jogo.estadio }} · {{ jogo.inicio.strftime('%d/%m/%Y %H:%M') }}</div>
+  <p>
+    {% if jogo.vendas_abertas(agora) %}
+      <a class="btn" href="/jogo/{{ jogo.id }}">Comprar ingressos</a>
+    {% else %}
+      <a class="btn" aria-disabled="true">Vendas abrem em {{ jogo.abertura_vendas.strftime('%d/%m/%Y %H:%M') }}</a>
+    {% endif %}
+  </p>
+</div>
+{% endfor %}
+{% endblock %}

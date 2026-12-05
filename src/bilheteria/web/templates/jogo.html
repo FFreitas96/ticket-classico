@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}{{ jogo.descricao }} - BilheteriaFC{% endblock %}
+{% block conteudo %}
+<h1>{{ jogo.descricao }}</h1>
+<p class="muted">{{ jogo.estadio }} · {{ jogo.inicio.strftime('%d/%m/%Y %H:%M') }}</p>
+
+{% if erro %}<div class="alerta erro" role="alert" data-testid="erro">{{ erro }}</div>{% endif %}
+
+<div class="card">
+  <h2>Preços por setor</h2>
+  <table data-testid="tabela-precos">
+    <tr><th>Setor</th><th>Inteira</th><th>Meia</th><th>Lugares livres</th></tr>
+    {% for nome, setor in jogo.setores.items() %}
+    <tr><td>{{ nome }}</td><td>{{ precos[nome]['INTEIRA']|brl }}</td>
+        <td>{{ precos[nome]['MEIA_ESTUDANTE']|brl }}</td><td>{{ setor.assentos_livres() }}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="info" data-testid="cota-meia">Meia-entrada (Lei 12.933/2013): {{ jogo.meias_lei_disponiveis }} de {{ jogo.limite_meias_lei }} disponíveis.
+     Sócio-torcedor tem 20% na inteira (não cumulativo com meia). Limite de {{ limite }} ingressos por CPF.</p>
+</div>
+
+{% if aberto %}
+<form class="card" method="post" action="/jogo/{{ jogo.id }}/comprar">
+  <h2>Comprar</h2>
+  <div class="grid">
+    <div><label for="nome">Nome completo</label><input id="nome" name="nome" value="{{ form.get('nome','') }}" required></div>
+    <div><label for="cpf">CPF</label><input id="cpf" name="cpf" placeholder="000.000.000-00" value="{{ form.get('cpf','') }}" required></div>
+    <div><label for="email">E-mail</label><input id="email" name="email" type="email" value="{{ form.get('email','') }}" required></div>
+    <div><label for="nascimento">Data de nascimento</label><input id="nascimento" name="nascimento" type="date" value="{{ form.get('nascimento','') }}"></div>
+    <div><label for="setor">Setor</label>
+      <select id="setor" name="setor">{% for nome in jogo.setores %}<option {% if form.get('setor')==nome %}selected{% endif %}>{{ nome }}</option>{% endfor %}</select></div>
+    <div><label for="tipo">Tipo de ingresso</label>
+      <select id="tipo" name="tipo">{% for t in tipos %}<option value="{{ t.value }}" {% if form.get('tipo')==t.value %}selected{% endif %}>{{ t.rotulo }}</option>{% endfor %}</select></div>
+    <div><label for="quantidade">Quantidade</label><input id="quantidade" name="quantidade" type="number" min="1" max="{{ limite }}" value="{{ form.get('quantidade','1') }}"></div>
+    <div><label for="titular">Nome no cartão (sandbox: APRO, CONT, OTHE, FUND)</label><input id="titular" name="titular" value="{{ form.get('titular','') }}" required></div>
+    <div class="check"><input id="socio" name="socio" type="checkbox" {% if form.get('socio') %}checked{% endif %}><label for="socio">Sou sócio-torcedor</label></div>
+  </div>
+  <p><button class="btn" type="submit">Pagar</button></p>
+</form>
+{% else %}
+<div class="alerta pendente">As vendas para este jogo não estão abertas.</div>
+{% endif %}
+{% endblock %}

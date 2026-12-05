@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}BilheteriaFC{% endblock %}</title>
+  <style>
+    :root { --verde: #0f5132; --verde-claro: #e8f3ec; --borda: #d0d7de; --erro: #b42318; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; background: #f6f8fa; }
+    header { background: var(--verde); color: #fff; padding: 14px 24px; }
+    header a { color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; }
+    main { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border: 1px solid var(--borda); border-radius: 8px; padding: 18px 20px; margin-bottom: 14px; }
+    .card h2 { margin: 0 0 6px; font-size: 20px; }
+    .muted { color: #59636e; font-size: 14px; }
+    .btn { display: inline-block; background: var(--verde); color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; font-size: 15px; cursor: pointer; text-decoration: none; }
+    .btn[aria-disabled="true"] { background: #8c959f; pointer-events: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--borda); }
+    form .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px; border: 1px solid var(--borda); border-radius: 6px; font-size: 14px; }
+    .check { display: flex; gap: 8px; align-items: center; } .check input { width: auto; }
+    .alerta { border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; }
+    .alerta.erro { background: #fef3f2; border: 1px solid #fecdca; color: var(--erro); }
+    .alerta.ok { background: var(--verde-claro); border: 1px solid #a6d5b8; color: var(--verde); }
+    .alerta.pendente { background: #fffaeb; border: 1px solid #fedf89; color: #93370d; }
+    .info { background: var(--verde-claro); padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header><a href="/">⚽ BilheteriaFC</a></header>
+  <main>{% block conteudo %}{% endblock %}</main>
+</body>
+</html>

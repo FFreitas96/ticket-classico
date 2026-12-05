@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>{{ jogo.descricao }}</h1>
+{% if pedido.status.value == 'PAGO' %}
+  <div class="alerta ok" data-testid="status">Pagamento aprovado! Seus ingressos foram emitidos.</div>
+{% elif pedido.status.value == 'AGUARDANDO_PAGAMENTO' %}
+  <div class="alerta pendente" data-testid="status">Pagamento em análise. Seus lugares estão reservados.</div>
+{% else %}
+  <div class="alerta erro" data-testid="status">Pagamento recusado. Nenhum ingresso foi emitido.</div>
+{% endif %}
+
+<div class="card" data-testid="comprovante">
+  <h2>Comprovante</h2>
+  <p>Pedido <strong>{{ pedido.id }}</strong> · CPF {{ cpf_mascarado }} · Transação {{ pedido.id_transacao_gateway }}</p>
+  <p>Total: <strong data-testid="total">{{ pedido.valor_total|brl }}</strong></p>
+  {% if pedido.ingressos %}
+  <table>
+    <tr><th>Ingresso</th><th>Setor</th><th>Assento</th><th>Tipo</th><th>Valor</th></tr>
+    {% for i in pedido.ingressos %}
+    <tr data-testid="ingresso"><td>{{ i.codigo }}</td><td>{{ i.setor }}</td><td>{{ i.assento }}</td><td>{{ i.tipo.rotulo }}</td><td>{{ i.valor|brl }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</div>
+<a class="btn" href="/">Voltar aos jogos</a>
+{% endblock %}

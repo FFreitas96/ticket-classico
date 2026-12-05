@@ -1,0 +1,33 @@
+"""Sobe a aplicação Flask real numa thread para os testes de interface (setup/teardown com yield)."""
+import threading
+from pathlib import Path
+
+import pytest
+from werkzeug.serving import make_server
+
+from bilheteria.web.app import criar_app
+
+EVIDENCIAS = Path(__file__).resolve().parents[2] / "evidencias"
+
+
+@pytest.fixture(scope="session")
+def browser_context_args(browser_context_args):
+    return {**browser_context_args, "locale": "pt-BR", "viewport": {"width": 1100, "height": 800}}
+
+
+@pytest.fixture(scope="session")
+def servidor():
+    app = criar_app()  # repositório de demonstração + gateway que imita o sandbox
+    srv = make_server("127.0.0.1", 5055, app)
+    thread = threading.Thread(target=srv.serve_forever, daemon=True)
+    thread.start()
+    yield "http://127.0.0.1:5055"
+    srv.shutdown()
+
+
+@pytest.fixture
+def evidencia(page, request):
+    """Ao fim de cada teste, salva um print da tela em evidencias/ (seção 9 do relatório)."""
+    yield
+    EVIDENCIAS.mkdir(exist_ok=True)
+    page.screenshot(path=EVIDENCIAS / f"e2e_{request.node.originalname}.png", full_page=True)
