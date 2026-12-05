@@ -111,4 +111,7 @@ def criar_app(repositorio=None, gateway=None, relogio=datetime.now) -> Flask:
 
 
 if __name__ == "__main__":
-    criar_app().run(debug=True, port=5000)
+    import os
+
+    # O depurador do Werkzeug executa código pelo navegador: só liga quando pedido (FLASK_DEBUG=1).
+    criar_app().run(debug=os.getenv("FLASK_DEBUG") == "1", port=5000)

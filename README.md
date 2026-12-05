@@ -16,6 +16,7 @@ playwright install chromium        # só na primeira vez (navegador dos testes d
 
 # aplicação (http://127.0.0.1:5000)
 PYTHONPATH=src python -m ticketclassico.web.app        # Windows (PowerShell): $env:PYTHONPATH="src"; python -m ticketclassico.web.app
+# modo de depuração (só no seu computador): FLASK_DEBUG=1 antes do comando acima
 ```
 
 A interface tem tema escuro (padrão) e claro, busca e filtros de jogos, mapa de setores clicável,
@@ -32,7 +33,7 @@ pytest tests/unit                  # unitários
 pytest tests/integration           # integração (Mercado Pago simulado com `responses` e mocks)
 pytest tests/e2e                   # interface com Playwright (abre o navegador)
 pytest tests/e2e --headed          # idem, mostrando o navegador
-pytest --cov=ticketclassico --cov-report=term-missing   # tudo + cobertura
+pytest --cov=ticketclassico --cov-report=term-missing --cov-fail-under=90   # tudo + cobertura (falha abaixo de 90%)
 
 # opcional: contrato com o SANDBOX REAL do Mercado Pago (credenciais de TESTE)
 MP_ACCESS_TOKEN=APP_USR-xxxx pytest -m sandbox         # Windows: $env:MP_ACCESS_TOKEN="APP_USR-xxxx"; pytest -m sandbox
