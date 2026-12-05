@@ -67,7 +67,7 @@ class Carrinho:
             raise SetorInexistenteError(f"Setor '{nome_setor}' não existe neste jogo.")
 
         ja_comprados = self.repositorio.ingressos_comprados(self.jogo.id, self.comprador.cpf)
-        if ja_comprados + quantidade > LIMITE_POR_CPF:
+        if ja_comprados + self.quantidade_total + quantidade > LIMITE_POR_CPF:
             raise LimitePorCpfExcedidoError(
                 f"Limite de {LIMITE_POR_CPF} ingressos por CPF neste jogo "
                 f"(já comprados: {ja_comprados}, no carrinho: {self.quantidade_total})."

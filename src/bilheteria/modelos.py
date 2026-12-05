@@ -105,7 +105,7 @@ class Jogo:
     def limite_meias_lei(self) -> int:
         """A lei ASSEGURA 40%: arredonda para cima para nunca oferecer menos que isso.
         Conta com inteiros para evitar erro de ponto flutuante."""
-        return self.capacidade_total * PERCENTUAL_COTA_MEIA // 100
+        return -(-self.capacidade_total * PERCENTUAL_COTA_MEIA // 100)  # teto da divisão inteira
 
     @property
     def meias_lei_disponiveis(self) -> int:

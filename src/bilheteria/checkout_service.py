@@ -51,7 +51,11 @@ class CheckoutService:
         }
 
         # 2) Cobra. Se o gateway falhar, devolve os assentos e propaga o erro.
-        resposta = self.gateway.criar_pagamento(payload)
+        try:
+            resposta = self.gateway.criar_pagamento(payload)
+        except GatewayIndisponivelError:
+            self._liberar(jogo, reservas)
+            raise
 
         status = MAPA_STATUS.get(resposta.get("status"), StatusPedido.PAGAMENTO_RECUSADO)
         pedido = Pedido(pedido_id, jogo.id, cpf, carrinho.valor_total, status, str(resposta.get("id")))
