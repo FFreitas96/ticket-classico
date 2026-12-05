@@ -1,19 +1,21 @@
 """INTEGRAÇÃO 2 — Fluxo completo de venda, abordagem bottom-up:
 Repositório + Carrinho + CalculadoraPreco + CheckoutService, com o gateway substituído por um mock
-(MagicMock), já que aqui o foco é a conversa entre os componentes internos."""
-from unittest.mock import MagicMock
+(create_autospec), já que aqui o foco é a conversa entre os componentes internos."""
+from unittest.mock import create_autospec
 
 import pytest
 
 from ticketclassico.carrinho import Carrinho
 from ticketclassico.checkout_service import CheckoutService
 from ticketclassico.excecoes import CotaMeiaEsgotadaError, LimitePorCpfExcedidoError
+from ticketclassico.mercadopago_client import MercadoPagoClient
 from ticketclassico.modelos import StatusPedido, TipoIngresso, Torcedor
 
 
 @pytest.fixture
 def gateway():
-    mock = MagicMock()
+    # spec do cliente real: chamar um método que não existe faz o teste falhar
+    mock = create_autospec(MercadoPagoClient, instance=True)
     mock.criar_pagamento.return_value = {"id": 123, "status": "approved", "status_detail": "accredited"}
     return mock
 

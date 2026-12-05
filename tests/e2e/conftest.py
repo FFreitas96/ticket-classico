@@ -18,10 +18,10 @@ def browser_context_args(browser_context_args):
 @pytest.fixture(scope="session")
 def servidor():
     app = criar_app()  # repositório de demonstração + gateway que imita o sandbox
-    srv = make_server("127.0.0.1", 5055, app)
+    srv = make_server("127.0.0.1", 0, app)  # porta 0: o sistema escolhe uma porta livre
     thread = threading.Thread(target=srv.serve_forever, daemon=True)
     thread.start()
-    yield "http://127.0.0.1:5055"
+    yield f"http://127.0.0.1:{srv.server_port}"
     srv.shutdown()
 
 

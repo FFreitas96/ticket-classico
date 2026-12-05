@@ -10,20 +10,21 @@ from tests.conftest import INICIO_JOGO
 
 
 @pytest.mark.parametrize(
-    "antecedencia, valido",
-    [
-        pytest.param(timedelta(hours=47, minutes=59), False, id="47h59-invalido"),
-        pytest.param(timedelta(hours=48), True, id="48h-exatas-valido"),
-        pytest.param(timedelta(hours=72), True, id="72h-valido"),
-    ],
+    "antecedencia",
+    [timedelta(hours=48), timedelta(hours=72)],
+    ids=["48h-exatas", "72h"],
 )
-def test_abertura_de_vendas_com_48h_de_antecedencia(criar_jogo, antecedencia, valido):
+def test_abertura_com_48h_ou_mais_e_aceita(criar_jogo, antecedencia):
     abertura = INICIO_JOGO - antecedencia
-    if valido:
-        assert criar_jogo(abertura=abertura).abertura_vendas == abertura
-    else:
-        with pytest.raises(AberturaVendasInvalidaError):
-            criar_jogo(abertura=abertura)
+
+    jogo = criar_jogo(abertura=abertura)
+
+    assert jogo.abertura_vendas == abertura
+
+
+def test_abertura_com_47h59_e_recusada(criar_jogo):
+    with pytest.raises(AberturaVendasInvalidaError):
+        criar_jogo(abertura=INICIO_JOGO - timedelta(hours=47, minutes=59))
 
 
 def test_reserva_entrega_assentos_numerados_sem_repetir():

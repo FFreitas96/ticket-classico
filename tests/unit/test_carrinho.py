@@ -14,7 +14,7 @@ from ticketclassico.excecoes import (
     SetorInexistenteError,
     VendasFechadasError,
 )
-from ticketclassico.modelos import Pedido, StatusPedido, TipoIngresso, Torcedor
+from ticketclassico.modelos import Ingresso, Pedido, StatusPedido, TipoIngresso, Torcedor
 
 INTEIRA = TipoIngresso.INTEIRA
 MEIA = TipoIngresso.MEIA_ESTUDANTE
@@ -26,23 +26,25 @@ def carrinho(jogo, torcedor, repositorio, relogio):
 
 
 # ---------- quantidade por compra (valores-limite) ----------
+@pytest.mark.parametrize("quantidade", [1, 4], ids=["minimo-1", "limite-4"])
+def test_quantidade_valida_e_aceita(carrinho, quantidade):
+    carrinho.adicionar("Arquibancada Sol", INTEIRA, quantidade)
+
+    assert carrinho.quantidade_total == quantidade
+
+
 @pytest.mark.parametrize(
-    "quantidade, aceita",
+    "quantidade, erro_esperado",
     [
-        pytest.param(-1, False, id="negativo"),
-        pytest.param(0, False, id="zero"),
-        pytest.param(1, True, id="minimo-1"),
-        pytest.param(4, True, id="limite-4"),
-        pytest.param(5, False, id="acima-do-limite-5"),
+        pytest.param(-1, QuantidadeInvalidaError, id="negativo"),
+        pytest.param(0, QuantidadeInvalidaError, id="zero"),
+        pytest.param(5, LimitePorCpfExcedidoError, id="acima-do-limite-5"),
     ],
 )
-def test_quantidade_por_compra(carrinho, quantidade, aceita):
-    if aceita:
+def test_quantidade_invalida_e_recusada(carrinho, quantidade, erro_esperado):
+    with pytest.raises(erro_esperado):
         carrinho.adicionar("Arquibancada Sol", INTEIRA, quantidade)
-        assert carrinho.quantidade_total == quantidade
-    else:
-        with pytest.raises((QuantidadeInvalidaError, LimitePorCpfExcedidoError)):
-            carrinho.adicionar("Arquibancada Sol", INTEIRA, quantidade)
+    assert carrinho.vazio
 
 
 def test_limite_por_cpf_soma_itens_ja_no_carrinho(carrinho):
@@ -53,7 +55,7 @@ def test_limite_por_cpf_soma_itens_ja_no_carrinho(carrinho):
 
 def test_limite_por_cpf_considera_compras_anteriores(jogo, torcedor, repositorio, relogio):
     pedido = Pedido("PED-ANT", jogo.id, torcedor.cpf, 120.0, StatusPedido.PAGO)
-    pedido.ingressos = [object()] * 3  # 3 ingressos já pagos
+    pedido.ingressos = [Ingresso(f"PED-ANT-{n}", jogo.id, "Arquibancada Sol", n, INTEIRA, 40.0) for n in (1, 2, 3)]
     repositorio.salvar_pedido(pedido)
     carrinho = Carrinho(jogo, torcedor, repositorio, relogio=relogio)
     carrinho.adicionar("Arquibancada Sol", INTEIRA, 1)  # 3 + 1 = 4: ok
@@ -121,24 +123,24 @@ def test_cpf_invalido_nao_cria_carrinho(jogo, repositorio, relogio):
         Carrinho(jogo, Torcedor("X", "111.111.111-11", "x@t.com"), repositorio, relogio=relogio)
 
 
+def test_vendas_abertas_exatamente_no_minuto_da_abertura(jogo, torcedor, repositorio):
+    carrinho = Carrinho(jogo, torcedor, repositorio, relogio=lambda: jogo.abertura_vendas)
+
+    carrinho.adicionar("Arquibancada Sol", INTEIRA, 1)
+
+    assert carrinho.quantidade_total == 1
+
+
 @pytest.mark.parametrize(
-    "deslocamento, aberto",
+    "instante",
     [
-        pytest.param(timedelta(minutes=-1), False, id="1-min-antes-da-abertura"),
-        pytest.param(timedelta(0), True, id="exatamente-na-abertura"),
+        pytest.param(lambda j: j.abertura_vendas - timedelta(minutes=1), id="1-min-antes-da-abertura"),
+        pytest.param(lambda j: j.inicio, id="no-inicio-da-partida"),
     ],
 )
-def test_janela_de_vendas_abertura(jogo, torcedor, repositorio, deslocamento, aberto):
-    carrinho = Carrinho(jogo, torcedor, repositorio, relogio=lambda: jogo.abertura_vendas + deslocamento)
-    if aberto:
-        carrinho.adicionar("Arquibancada Sol", INTEIRA, 1)
-    else:
-        with pytest.raises(VendasFechadasError):
-            carrinho.adicionar("Arquibancada Sol", INTEIRA, 1)
+def test_vendas_fechadas_fora_da_janela(jogo, torcedor, repositorio, instante):
+    carrinho = Carrinho(jogo, torcedor, repositorio, relogio=lambda: instante(jogo))
 
-
-def test_vendas_fecham_no_inicio_da_partida(jogo, torcedor, repositorio):
-    carrinho = Carrinho(jogo, torcedor, repositorio, relogio=lambda: jogo.inicio)
     with pytest.raises(VendasFechadasError):
         carrinho.adicionar("Arquibancada Sol", INTEIRA, 1)
 

@@ -3,9 +3,14 @@ from __future__ import annotations
 
 import uuid
 
-from ticketclassico.carrinho import Carrinho
+from ticketclassico.carrinho import LIMITE_POR_CPF, Carrinho
 from ticketclassico.formatacao import formatar_brl
-from ticketclassico.excecoes import CarrinhoVazioError, GatewayIndisponivelError
+from ticketclassico.excecoes import (
+    CarrinhoVazioError,
+    CotaMeiaEsgotadaError,
+    GatewayIndisponivelError,
+    LimitePorCpfExcedidoError,
+)
 from ticketclassico.modelos import Ingresso, Pedido, StatusPedido
 from ticketclassico.validadores import mascarar_cpf, somente_digitos
 
@@ -27,6 +32,7 @@ class CheckoutService:
         if carrinho.vazio:
             raise CarrinhoVazioError("O carrinho está vazio.")
 
+        self._revalidar(carrinho)
         jogo = carrinho.jogo
         pedido_id = f"PED-{uuid.uuid4().hex[:8].upper()}"
         cpf = somente_digitos(carrinho.comprador.cpf)
@@ -75,6 +81,19 @@ class CheckoutService:
 
         self.repositorio.salvar_pedido(pedido)
         return pedido
+
+    def _revalidar(self, carrinho: Carrinho) -> None:
+        """As regras foram conferidas ao montar o carrinho, mas outra compra pode ter sido paga
+        nesse meio-tempo. Por isso o limite por CPF e a cota de meia são conferidos de novo aqui."""
+        jogo = carrinho.jogo
+        ja_comprados = self.repositorio.ingressos_comprados(jogo.id, carrinho.comprador.cpf)
+        if ja_comprados + carrinho.quantidade_total > LIMITE_POR_CPF:
+            raise LimitePorCpfExcedidoError(
+                f"Limite de {LIMITE_POR_CPF} ingressos por CPF atingido por outra compra deste CPF."
+            )
+        meias = sum(i.quantidade for i in carrinho.itens if i.tipo.conta_na_cota_lei_12933)
+        if meias and jogo.meias_lei_vendidas + meias > jogo.limite_meias_lei:
+            raise CotaMeiaEsgotadaError("A cota de meia-entrada esgotou enquanto a compra era finalizada.")
 
     @staticmethod
     def _liberar(jogo, reservas) -> None:

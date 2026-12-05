@@ -1,12 +1,13 @@
 """INTEGRAÇÃO 3 — Camada web (Flask) + serviços de domínio, via cliente de teste do Flask.
 Verifica se o que o formulário envia chega certo às regras de negócio e volta como resposta
 (equivalente ao "Exemplo II — frontend + backend" da aula)."""
-from unittest.mock import MagicMock
+from unittest.mock import create_autospec
 
 import pytest
 
 from ticketclassico.excecoes import GatewayIndisponivelError
 from ticketclassico.gateway_simulado import GatewaySimulado
+from ticketclassico.mercadopago_client import MercadoPagoClient
 from ticketclassico.web.app import criar_app
 
 
@@ -44,7 +45,7 @@ def test_titular_fund_resulta_em_pagamento_recusado(cliente, novo_cpf, jogo):
 
 
 def test_gateway_fora_do_ar_mostra_mensagem_amigavel_503(repositorio, relogio, novo_cpf):
-    gateway = MagicMock()
+    gateway = create_autospec(MercadoPagoClient, instance=True)
     gateway.criar_pagamento.side_effect = GatewayIndisponivelError("503")
     cliente = criar_app(repositorio, gateway, relogio).test_client()
 

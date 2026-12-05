@@ -25,23 +25,29 @@ def test_calcular_idade(nascimento, idade):
 
 
 @pytest.mark.parametrize(
-    "tipo, nascimento, elegivel",
+    "tipo, nascimento",
     [
-        pytest.param(TipoIngresso.MEIA_IDOSO, date(1966, 12, 14), False, id="idoso-59-anos"),
-        pytest.param(TipoIngresso.MEIA_IDOSO, date(1966, 12, 13), True, id="idoso-60-exatos"),
-        pytest.param(TipoIngresso.MEIA_IDOSO, date(1950, 1, 1), True, id="idoso-76-anos"),
-        pytest.param(TipoIngresso.MEIA_JOVEM_BAIXA_RENDA, date(2011, 12, 14), False, id="jovem-14-anos"),
-        pytest.param(TipoIngresso.MEIA_JOVEM_BAIXA_RENDA, date(2011, 12, 13), True, id="jovem-15-exatos"),
-        pytest.param(TipoIngresso.MEIA_JOVEM_BAIXA_RENDA, date(1996, 12, 14), True, id="jovem-29-anos"),
-        pytest.param(TipoIngresso.MEIA_JOVEM_BAIXA_RENDA, date(1996, 12, 13), False, id="jovem-30-exatos"),
-        pytest.param(TipoIngresso.MEIA_ESTUDANTE, None, True, id="estudante-sem-data"),
-        pytest.param(TipoIngresso.INTEIRA, None, True, id="inteira-sem-data"),
-        pytest.param(TipoIngresso.MEIA_IDOSO, None, False, id="idoso-sem-data"),
+        pytest.param(TipoIngresso.MEIA_IDOSO, date(1966, 12, 13), id="idoso-60-exatos"),
+        pytest.param(TipoIngresso.MEIA_IDOSO, date(1950, 1, 1), id="idoso-76-anos"),
+        pytest.param(TipoIngresso.MEIA_JOVEM_BAIXA_RENDA, date(2011, 12, 13), id="jovem-15-exatos"),
+        pytest.param(TipoIngresso.MEIA_JOVEM_BAIXA_RENDA, date(1996, 12, 14), id="jovem-29-anos"),
+        pytest.param(TipoIngresso.MEIA_ESTUDANTE, None, id="estudante-sem-data"),
+        pytest.param(TipoIngresso.INTEIRA, None, id="inteira-sem-data"),
     ],
 )
-def test_verificar_elegibilidade(tipo, nascimento, elegivel):
-    if elegivel:
+def test_elegivel_nao_lanca_erro(tipo, nascimento):
+    assert verificar_elegibilidade(tipo, nascimento, DATA_JOGO) is None
+
+
+@pytest.mark.parametrize(
+    "tipo, nascimento",
+    [
+        pytest.param(TipoIngresso.MEIA_IDOSO, date(1966, 12, 14), id="idoso-59-anos"),
+        pytest.param(TipoIngresso.MEIA_JOVEM_BAIXA_RENDA, date(2011, 12, 14), id="jovem-14-anos"),
+        pytest.param(TipoIngresso.MEIA_JOVEM_BAIXA_RENDA, date(1996, 12, 13), id="jovem-30-exatos"),
+        pytest.param(TipoIngresso.MEIA_IDOSO, None, id="idoso-sem-data"),
+    ],
+)
+def test_inelegivel_lanca_erro(tipo, nascimento):
+    with pytest.raises(ElegibilidadeMeiaError):
         verificar_elegibilidade(tipo, nascimento, DATA_JOGO)
-    else:
-        with pytest.raises(ElegibilidadeMeiaError):
-            verificar_elegibilidade(tipo, nascimento, DATA_JOGO)

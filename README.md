@@ -11,7 +11,7 @@ assentos numerados e pagamento pelo Mercado Pago, acompanhado de uma suíte de t
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt     # versões fixas (as mesmas validadas no Windows da equipe)
 playwright install chromium        # só na primeira vez (navegador dos testes de interface)
 
 # aplicação (http://127.0.0.1:5000)

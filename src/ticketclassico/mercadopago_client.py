@@ -1,6 +1,4 @@
 """Cliente HTTP da API de pagamentos do Mercado Pago (mesmo padrão da aula de integração)."""
-import uuid
-
 import requests
 
 from ticketclassico.config import MercadoPagoConfig
@@ -19,7 +17,8 @@ class MercadoPagoClient:
 
     def criar_pagamento(self, payload: dict) -> dict:
         url = f"{self.config.base_url}/v1/payments"
-        headers = {**self._headers(), "X-Idempotency-Key": str(uuid.uuid4())}
+        # Mesma compra = mesma chave: se a requisição for repetida, o Mercado Pago não cobra duas vezes.
+        headers = {**self._headers(), "X-Idempotency-Key": str(payload["external_reference"])}
         try:
             response = requests.post(url, json=payload, headers=headers, timeout=self.config.timeout)
             response.raise_for_status()
