@@ -84,3 +84,10 @@ def test_comprovante_mascara_cpf_lgpd(jogo, repositorio, relogio, checkout):
 
     assert "***.982.247-**" in texto
     assert "52998224725" not in texto and "529.982.247-25" not in texto
+
+
+def test_finalizar_carrinho_vazio_nao_chama_gateway(jogo, torcedor, repositorio, relogio, checkout, gateway):
+    from bilheteria.excecoes import CarrinhoVazioError
+    with pytest.raises(CarrinhoVazioError):
+        checkout.finalizar_compra(Carrinho(jogo, torcedor, repositorio, relogio=relogio), "tok")
+    gateway.criar_pagamento.assert_not_called()
