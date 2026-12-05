@@ -1,0 +1,29 @@
+================================================ test session starts =================================================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/ticket-classico
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5, playwright-0.10.0, cov-7.1.0
+collecting ... collected 17 items
+
+tests/integration/test_checkout_mercadopago.py::test_pagamento_aprovado_emite_ingressos_e_envia_contrato_correto PASSED [  5%]
+tests/integration/test_checkout_mercadopago.py::test_pagamento_recusado_libera_assentos_e_nao_consome_cota PASSED [ 11%]
+tests/integration/test_checkout_mercadopago.py::test_pagamento_pendente_reserva_assentos PASSED                [ 17%]
+tests/integration/test_checkout_mercadopago.py::test_api_fora_do_ar_lanca_erro_e_devolve_assentos PASSED       [ 23%]
+tests/integration/test_checkout_mercadopago.py::test_timeout_lanca_erro_e_devolve_assentos PASSED              [ 29%]
+tests/integration/test_fluxo_venda.py::test_segunda_compra_respeita_limite_por_cpf PASSED                      [ 35%]
+tests/integration/test_fluxo_venda.py::test_compras_diferentes_nunca_repetem_assento PASSED                    [ 41%]
+tests/integration/test_fluxo_venda.py::test_cota_de_meia_e_compartilhada_entre_compradores PASSED              [ 47%]
+tests/integration/test_fluxo_venda.py::test_payload_enviado_ao_gateway_tem_total_com_desconto_de_socio PASSED  [ 52%]
+tests/integration/test_fluxo_venda.py::test_comprovante_mascara_cpf_lgpd PASSED                                [ 58%]
+tests/integration/test_fluxo_venda.py::test_finalizar_carrinho_vazio_nao_chama_gateway PASSED                  [ 64%]
+tests/integration/test_sandbox_mercadopago.py::test_sandbox_lista_meios_de_pagamento_com_pix_e_visa SKIPPED    [ 70%]
+tests/integration/test_web_backend.py::test_compra_aprovada_mostra_comprovante PASSED                          [ 76%]
+tests/integration/test_web_backend.py::test_cpf_invalido_volta_ao_formulario_com_erro_422 PASSED               [ 82%]
+tests/integration/test_web_backend.py::test_titular_fund_resulta_em_pagamento_recusado PASSED                  [ 88%]
+tests/integration/test_web_backend.py::test_gateway_fora_do_ar_mostra_mensagem_amigavel_503 PASSED             [ 94%]
+tests/integration/test_web_backend.py::test_pagina_do_jogo_informa_cota_de_meia PASSED                         [100%]
+
+============================================== short test summary info ===============================================
+SKIPPED [1] tests/integration/test_sandbox_mercadopago.py:18: defina MP_ACCESS_TOKEN com credenciais de teste para rodar no sandbox
+=========================================== 16 passed, 1 skipped in 0.17s ============================================

@@ -1,0 +1,30 @@
+.........FF.....s..........FF..FF...........x.............................................                     [100%]
+====================================================== FAILURES ======================================================
+E   AssertionError: assert 7 == 10
+     +  where 7 = assentos_livres()
+     +    where assentos_livres = Setor(nome='Arquibancada Sombra', preco_inteira=60.0, capacidade=10, assentos_ocupados={1, 2, 3}).assentos_livres
+/home/claude/ticket-classico/tests/integration/test_checkout_mercadopago.py:95: AssertionError: assert 7 == 10
+E   AssertionError: assert 7 == 10
+     +  where 7 = assentos_livres()
+     +    where assentos_livres = Setor(nome='Arquibancada Sombra', preco_inteira=60.0, capacidade=10, assentos_ocupados={1, 2, 3}).assentos_livres
+/home/claude/ticket-classico/tests/integration/test_checkout_mercadopago.py:106: AssertionError: assert 7 == 10
+E   Failed: DID NOT RAISE LimitePorCpfExcedidoError
+/home/claude/ticket-classico/tests/unit/test_carrinho.py:50: Failed: DID NOT RAISE LimitePorCpfExcedidoError
+E   Failed: DID NOT RAISE LimitePorCpfExcedidoError
+/home/claude/ticket-classico/tests/unit/test_carrinho.py:60: Failed: DID NOT RAISE LimitePorCpfExcedidoError
+E   AssertionError: assert 4 == 5
+     +  where 4 = Jogo(id='TST-01', mandante='Campinense', visitante='Treze', estadio='Estádio Amigão', inicio=datetime.datetime(2026, 1...rta': Setor(nome='Cadeira Coberta', preco_inteira=100.0, capacidade=2, assentos_ocupados=set())}, meias_lei_vendidas=0).limite_meias_lei
+/home/claude/ticket-classico/tests/unit/test_carrinho.py:83: AssertionError: assert 4 == 5
+E   AssertionError: assert 0 == 1
+     +  where 0 = Jogo(id='TST-01', mandante='Campinense', visitante='Treze', estadio='Estádio Amigão', inicio=datetime.datetime(2026, 1...rta': Setor(nome='Cadeira Coberta', preco_inteira=100.0, capacidade=0, assentos_ocupados=set())}, meias_lei_vendidas=0).limite_meias_lei
+/home/claude/ticket-classico/tests/unit/test_carrinho.py:83: AssertionError: assert 0 == 1
+============================================== short test summary info ===============================================
+SKIPPED [1] tests/integration/test_sandbox_mercadopago.py:18: defina MP_ACCESS_TOKEN com credenciais de teste para rodar no sandbox
+XFAIL tests/unit/test_carrinho.py::test_tipos_de_meia_para_pcd[acompanhante-pcd-pendente] - meia do acompanhante de PcD ainda não implementada
+FAILED tests/integration/test_checkout_mercadopago.py::test_api_fora_do_ar_lanca_erro_e_devolve_assentos - Assertio...
+FAILED tests/integration/test_checkout_mercadopago.py::test_timeout_lanca_erro_e_devolve_assentos - AssertionError:...
+FAILED tests/unit/test_carrinho.py::test_limite_por_cpf_soma_itens_ja_no_carrinho - Failed: DID NOT RAISE LimitePor...
+FAILED tests/unit/test_carrinho.py::test_limite_por_cpf_considera_compras_anteriores - Failed: DID NOT RAISE Limite...
+FAILED tests/unit/test_carrinho.py::test_limite_da_cota_de_meia[12-lugares-4.8-arredonda-para-cima] - AssertionErro...
+FAILED tests/unit/test_carrinho.py::test_limite_da_cota_de_meia[1-lugar-0.4-arredonda-para-cima] - AssertionError: ...
+6 failed, 82 passed, 1 skipped, 1 xfailed in 3.17s
