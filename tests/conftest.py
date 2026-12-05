@@ -4,8 +4,8 @@ from datetime import date, datetime, timedelta
 
 import pytest
 
-from bilheteria.modelos import Jogo, Setor, Torcedor
-from bilheteria.repositorio import RepositorioEmMemoria
+from ticketclassico.modelos import Jogo, Setor, Torcedor
+from ticketclassico.repositorio import RepositorioEmMemoria
 
 AGORA = datetime(2026, 12, 10, 15, 0)  # relógio fixo: testes não dependem da data real
 INICIO_JOGO = datetime(2026, 12, 13, 19, 0)

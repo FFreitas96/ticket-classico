@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Callable
 
-from bilheteria.excecoes import (
+from ticketclassico.excecoes import (
     CapacidadeEsgotadaError,
     CotaMeiaEsgotadaError,
     CpfInvalidoError,
@@ -13,9 +13,9 @@ from bilheteria.excecoes import (
     SetorInexistenteError,
     VendasFechadasError,
 )
-from bilheteria.modelos import ItemCarrinho, Jogo, TipoIngresso, Torcedor
-from bilheteria.precificacao import CalculadoraPreco, verificar_elegibilidade
-from bilheteria.validadores import validar_cpf
+from ticketclassico.modelos import ItemCarrinho, Jogo, TipoIngresso, Torcedor
+from ticketclassico.precificacao import CalculadoraPreco, verificar_elegibilidade
+from ticketclassico.validadores import validar_cpf
 
 LIMITE_POR_CPF = 4  # máximo de ingressos por CPF em um mesmo jogo (combate ao cambismo)
 

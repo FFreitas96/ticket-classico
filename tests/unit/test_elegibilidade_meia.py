@@ -4,9 +4,9 @@ from datetime import date
 
 import pytest
 
-from bilheteria.excecoes import ElegibilidadeMeiaError
-from bilheteria.modelos import TipoIngresso
-from bilheteria.precificacao import calcular_idade, verificar_elegibilidade
+from ticketclassico.excecoes import ElegibilidadeMeiaError
+from ticketclassico.modelos import TipoIngresso
+from ticketclassico.precificacao import calcular_idade, verificar_elegibilidade
 
 DATA_JOGO = date(2026, 12, 13)
 

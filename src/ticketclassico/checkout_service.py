@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import uuid
 
-from bilheteria.carrinho import Carrinho
-from bilheteria.formatacao import formatar_brl
-from bilheteria.excecoes import CarrinhoVazioError, GatewayIndisponivelError
-from bilheteria.modelos import Ingresso, Pedido, StatusPedido
-from bilheteria.validadores import mascarar_cpf, somente_digitos
+from ticketclassico.carrinho import Carrinho
+from ticketclassico.formatacao import formatar_brl
+from ticketclassico.excecoes import CarrinhoVazioError, GatewayIndisponivelError
+from ticketclassico.modelos import Ingresso, Pedido, StatusPedido
+from ticketclassico.validadores import mascarar_cpf, somente_digitos
 
 MAPA_STATUS = {
     "approved": StatusPedido.PAGO,

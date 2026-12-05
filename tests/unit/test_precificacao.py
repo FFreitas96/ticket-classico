@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from bilheteria.modelos import TipoIngresso
-from bilheteria.precificacao import CalculadoraPreco
+from ticketclassico.modelos import TipoIngresso
+from ticketclassico.precificacao import CalculadoraPreco
 
 ARQUIVO = Path(__file__).parent.parent / "dados" / "precos.csv"
 

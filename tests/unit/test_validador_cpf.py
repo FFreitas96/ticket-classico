@@ -2,7 +2,7 @@
 Técnicas: partição de equivalência (válidos x inválidos) + teste parametrizado com ids."""
 import pytest
 
-from bilheteria.validadores import mascarar_cpf, validar_cpf
+from ticketclassico.validadores import mascarar_cpf, validar_cpf
 
 
 @pytest.mark.parametrize(

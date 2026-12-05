@@ -4,8 +4,8 @@ from datetime import timedelta
 
 import pytest
 
-from bilheteria.carrinho import LIMITE_POR_CPF, Carrinho
-from bilheteria.excecoes import (
+from ticketclassico.carrinho import LIMITE_POR_CPF, Carrinho
+from ticketclassico.excecoes import (
     CapacidadeEsgotadaError,
     CotaMeiaEsgotadaError,
     CpfInvalidoError,
@@ -14,7 +14,7 @@ from bilheteria.excecoes import (
     SetorInexistenteError,
     VendasFechadasError,
 )
-from bilheteria.modelos import Pedido, StatusPedido, TipoIngresso, Torcedor
+from ticketclassico.modelos import Pedido, StatusPedido, TipoIngresso, Torcedor
 
 INTEIRA = TipoIngresso.INTEIRA
 MEIA = TipoIngresso.MEIA_ESTUDANTE
@@ -104,7 +104,7 @@ def test_meia_idoso_nao_consome_cota_da_lei_12933(jogo, novo_cpf, repositorio, r
 
 # ---------- demais regras ----------
 def test_capacidade_do_setor(criar_jogo, torcedor, relogio):
-    from bilheteria.repositorio import RepositorioEmMemoria
+    from ticketclassico.repositorio import RepositorioEmMemoria
     jogo = criar_jogo(cadeira=2)
     carrinho = Carrinho(jogo, torcedor, RepositorioEmMemoria(), relogio=relogio)
     with pytest.raises(CapacidadeEsgotadaError):

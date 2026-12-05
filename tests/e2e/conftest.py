@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from werkzeug.serving import make_server
 
-from bilheteria.web.app import criar_app
+from ticketclassico.web.app import criar_app
 
 EVIDENCIAS = Path(__file__).resolve().parents[2] / "evidencias"
 

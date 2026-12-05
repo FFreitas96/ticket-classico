@@ -1,19 +1,19 @@
-"""Interface web (Flask) da BilheteriaFC."""
+"""Interface web (Flask) do TicketClássico."""
 from __future__ import annotations
 
 from datetime import date, datetime
 
 from flask import Flask, abort, render_template, request
 
-from bilheteria.carrinho import LIMITE_POR_CPF, Carrinho
-from bilheteria.checkout_service import CheckoutService
-from bilheteria.excecoes import GatewayIndisponivelError, RegraDeVendaError
-from bilheteria.formatacao import formatar_brl
-from bilheteria.gateway_simulado import GatewaySimulado, gerar_token_simulado
-from bilheteria.modelos import TipoIngresso, Torcedor
-from bilheteria.precificacao import CalculadoraPreco
-from bilheteria.repositorio import criar_repositorio_demo
-from bilheteria.validadores import mascarar_cpf
+from ticketclassico.carrinho import LIMITE_POR_CPF, Carrinho
+from ticketclassico.checkout_service import CheckoutService
+from ticketclassico.excecoes import GatewayIndisponivelError, RegraDeVendaError
+from ticketclassico.formatacao import formatar_brl
+from ticketclassico.gateway_simulado import GatewaySimulado, gerar_token_simulado
+from ticketclassico.modelos import TipoIngresso, Torcedor
+from ticketclassico.precificacao import CalculadoraPreco
+from ticketclassico.repositorio import criar_repositorio_demo
+from ticketclassico.validadores import mascarar_cpf
 
 
 def criar_app(repositorio=None, gateway=None, relogio=datetime.now) -> Flask:

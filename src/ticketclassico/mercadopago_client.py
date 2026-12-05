@@ -3,8 +3,8 @@ import uuid
 
 import requests
 
-from bilheteria.config import MercadoPagoConfig
-from bilheteria.excecoes import GatewayIndisponivelError
+from ticketclassico.config import MercadoPagoConfig
+from ticketclassico.excecoes import GatewayIndisponivelError
 
 
 class MercadoPagoClient:

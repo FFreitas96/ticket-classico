@@ -5,8 +5,8 @@ import os
 
 import pytest
 
-from bilheteria.config import MercadoPagoConfig
-from bilheteria.mercadopago_client import MercadoPagoClient
+from ticketclassico.config import MercadoPagoConfig
+from ticketclassico.mercadopago_client import MercadoPagoClient
 
 pytestmark = [
     pytest.mark.sandbox,

@@ -9,12 +9,12 @@ import pytest
 import requests
 import responses
 
-from bilheteria.carrinho import Carrinho
-from bilheteria.checkout_service import CheckoutService
-from bilheteria.config import MercadoPagoConfig
-from bilheteria.excecoes import GatewayIndisponivelError
-from bilheteria.mercadopago_client import MercadoPagoClient
-from bilheteria.modelos import StatusPedido, TipoIngresso
+from ticketclassico.carrinho import Carrinho
+from ticketclassico.checkout_service import CheckoutService
+from ticketclassico.config import MercadoPagoConfig
+from ticketclassico.excecoes import GatewayIndisponivelError
+from ticketclassico.mercadopago_client import MercadoPagoClient
+from ticketclassico.modelos import StatusPedido, TipoIngresso
 
 URL = "https://api.mercadopago.com/v1/payments"
 

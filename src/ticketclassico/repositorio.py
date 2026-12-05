@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
-from bilheteria.modelos import Jogo, Pedido, Setor, StatusPedido
-from bilheteria.validadores import somente_digitos
+from ticketclassico.modelos import Jogo, Pedido, Setor, StatusPedido
+from ticketclassico.validadores import somente_digitos
 
 
 class RepositorioEmMemoria:

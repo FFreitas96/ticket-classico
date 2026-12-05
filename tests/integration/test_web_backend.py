@@ -5,9 +5,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from bilheteria.excecoes import GatewayIndisponivelError
-from bilheteria.gateway_simulado import GatewaySimulado
-from bilheteria.web.app import criar_app
+from ticketclassico.excecoes import GatewayIndisponivelError
+from ticketclassico.gateway_simulado import GatewaySimulado
+from ticketclassico.web.app import criar_app
 
 
 @pytest.fixture

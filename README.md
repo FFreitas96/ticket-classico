@@ -1,4 +1,4 @@
-# BilheteriaFC — venda de ingressos de futebol
+# TicketClássico — venda de ingressos de futebol
 
 Projeto final da disciplina de **Testes de Software** (IFPB — Campus Campina Grande, Prof. Breno Romero).
 
@@ -15,7 +15,7 @@ pip install -r requirements.txt
 playwright install chromium        # só na primeira vez (navegador dos testes de interface)
 
 # aplicação (http://127.0.0.1:5000)
-PYTHONPATH=src python -m bilheteria.web.app        # Windows (PowerShell): $env:PYTHONPATH="src"; python -m bilheteria.web.app
+PYTHONPATH=src python -m ticketclassico.web.app        # Windows (PowerShell): $env:PYTHONPATH="src"; python -m ticketclassico.web.app
 ```
 
 No formulário de compra, o campo **Nome no cartão** imita o sandbox do Mercado Pago:
@@ -28,7 +28,7 @@ pytest tests/unit                  # unitários
 pytest tests/integration           # integração (Mercado Pago simulado com `responses` e mocks)
 pytest tests/e2e                   # interface com Playwright (abre o navegador)
 pytest tests/e2e --headed          # idem, mostrando o navegador
-pytest --cov=bilheteria --cov-report=term-missing   # tudo + cobertura
+pytest --cov=ticketclassico --cov-report=term-missing   # tudo + cobertura
 
 # opcional: contrato com o SANDBOX REAL do Mercado Pago (credenciais de TESTE)
 MP_ACCESS_TOKEN=TEST-xxxx pytest -m sandbox
@@ -37,7 +37,7 @@ MP_ACCESS_TOKEN=TEST-xxxx pytest -m sandbox
 ## Estrutura
 
 ```
-src/bilheteria/
+src/ticketclassico/
   modelos.py            Jogo, Setor, Torcedor, Ingresso, Pedido, TipoIngresso
   validadores.py        validação e máscara de CPF (LGPD)
   precificacao.py       preço (meia, sócio) e elegibilidade por idade

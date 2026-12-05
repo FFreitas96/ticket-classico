@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from enum import Enum
 
-from bilheteria.excecoes import AberturaVendasInvalidaError, CapacidadeEsgotadaError
+from ticketclassico.excecoes import AberturaVendasInvalidaError, CapacidadeEsgotadaError
 
 # Lei Geral do Esporte (Lei 14.597/2023, art. 143): ingressos à venda até 48 h antes da partida.
 ANTECEDENCIA_MINIMA_VENDAS = timedelta(hours=48)

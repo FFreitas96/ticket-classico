@@ -5,10 +5,10 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from bilheteria.carrinho import Carrinho
-from bilheteria.checkout_service import CheckoutService
-from bilheteria.excecoes import CotaMeiaEsgotadaError, LimitePorCpfExcedidoError
-from bilheteria.modelos import StatusPedido, TipoIngresso, Torcedor
+from ticketclassico.carrinho import Carrinho
+from ticketclassico.checkout_service import CheckoutService
+from ticketclassico.excecoes import CotaMeiaEsgotadaError, LimitePorCpfExcedidoError
+from ticketclassico.modelos import StatusPedido, TipoIngresso, Torcedor
 
 
 @pytest.fixture
@@ -52,7 +52,7 @@ def test_compras_diferentes_nunca_repetem_assento(jogo, novo_cpf, repositorio, r
 
 
 def test_cota_de_meia_e_compartilhada_entre_compradores(criar_jogo, novo_cpf, relogio, gateway):
-    from bilheteria.repositorio import RepositorioEmMemoria
+    from ticketclassico.repositorio import RepositorioEmMemoria
     jogo = criar_jogo(sol=5, sombra=0, cadeira=0)  # 5 lugares -> 2 meias da lei
     repo = RepositorioEmMemoria()
     repo.adicionar_jogo(jogo)
@@ -87,7 +87,7 @@ def test_comprovante_mascara_cpf_lgpd(jogo, repositorio, relogio, checkout):
 
 
 def test_finalizar_carrinho_vazio_nao_chama_gateway(jogo, torcedor, repositorio, relogio, checkout, gateway):
-    from bilheteria.excecoes import CarrinhoVazioError
+    from ticketclassico.excecoes import CarrinhoVazioError
     with pytest.raises(CarrinhoVazioError):
         checkout.finalizar_compra(Carrinho(jogo, torcedor, repositorio, relogio=relogio), "tok")
     gateway.criar_pagamento.assert_not_called()

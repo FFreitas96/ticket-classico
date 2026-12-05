@@ -2,8 +2,8 @@
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
-from bilheteria.excecoes import ElegibilidadeMeiaError
-from bilheteria.modelos import TipoIngresso
+from ticketclassico.excecoes import ElegibilidadeMeiaError
+from ticketclassico.modelos import TipoIngresso
 
 DESCONTO_MEIA = Decimal("0.50")   # Lei 12.933/2013 e Estatuto da Pessoa Idosa (art. 23)
 DESCONTO_SOCIO = Decimal("0.20")  # regra comercial do clube
