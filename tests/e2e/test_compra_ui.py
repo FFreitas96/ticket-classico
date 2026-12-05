@@ -59,6 +59,6 @@ def test_limite_de_4_ingressos_por_cpf(page: Page, servidor):
     expect(page.get_by_test_id("erro")).to_contain_text("Limite de 4 ingressos por CPF")
 
 
-def test_meia_idoso_recusada_para_59_anos(page: Page, servidor):
+def test_meia_idoso_recusada_abaixo_de_60_anos(page: Page, servidor):
     preencher_compra(page, servidor, gerar_cpf("100200303"), tipo="MEIA_IDOSO", nascimento="1990-01-01")
     expect(page.get_by_test_id("erro")).to_contain_text("60 anos ou mais")

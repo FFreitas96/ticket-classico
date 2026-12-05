@@ -1,5 +1,5 @@
 digraph G {
-  graph [rankdir=TB, fontname="Helvetica", nodesep=0.45, ranksep=0.6, bgcolor="white", dpi=200];
+  graph [rankdir=TB, newrank=true, fontname="Helvetica", nodesep=0.35, ranksep=0.45, bgcolor="white", dpi=220];
   node  [shape=plaintext, fontname="Helvetica", fontsize=10];
   edge  [fontname="Helvetica", fontsize=9, color="#444444"];
 
@@ -38,7 +38,7 @@ digraph G {
 
   CheckoutService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef3fb">
    <tr><td bgcolor="#1d4ed8"><font color="white"><b>CheckoutService</b></font></td></tr>
-   <tr><td align="left">+ finalizar_compra(carrinho, token, metodo, parcelas): Pedido<br align="left"/>+ comprovante(pedido, jogo): str<br align="left"/></td></tr></table>>];
+   <tr><td align="left">+ finalizar_compra(carrinho, token): Pedido<br align="left"/>+ comprovante(pedido, jogo): str<br align="left"/></td></tr></table>>];
 
   Gateway [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f5">
    <tr><td bgcolor="#52525b"><font color="white"><b>«interface» GatewayPagamento</b></font></td></tr>
@@ -83,4 +83,9 @@ digraph G {
   Pedido -> Ingresso [arrowtail=diamond, dir=back, headlabel="0..*"];
   Ingresso -> TipoIngresso [arrowhead=vee, style=dashed];
   Repositorio -> Jogo [arrowtail=odiamond, dir=back, headlabel="0..*"];
+
+  {rank=same; Torcedor; Carrinho; ItemCarrinho; CalculadoraPreco;}
+  {rank=same; CheckoutService; Repositorio; Gateway;}
+  {rank=same; Pedido; Jogo; MercadoPagoClient; GatewaySimulado;}
+  {rank=same; Ingresso; Setor; TipoIngresso;}
 }

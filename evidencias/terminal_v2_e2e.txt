@@ -11,6 +11,6 @@ tests/e2e/test_compra_ui.py::test_compra_aprovada_de_duas_meias[chromium] PASSED
 tests/e2e/test_compra_ui.py::test_cpf_invalido_mostra_erro[chromium] PASSED                                    [ 50%]
 tests/e2e/test_compra_ui.py::test_cartao_sem_saldo_recusa_pagamento[chromium] PASSED                           [ 66%]
 tests/e2e/test_compra_ui.py::test_limite_de_4_ingressos_por_cpf[chromium] PASSED                               [ 83%]
-tests/e2e/test_compra_ui.py::test_meia_idoso_recusada_para_59_anos[chromium] PASSED                            [100%]
+tests/e2e/test_compra_ui.py::test_meia_idoso_recusada_abaixo_de_60_anos[chromium] PASSED                       [100%]
 
-================================================= 6 passed in 3.01s ==================================================
+================================================= 6 passed in 3.36s ==================================================

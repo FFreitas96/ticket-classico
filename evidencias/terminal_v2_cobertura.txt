@@ -23,4 +23,4 @@ TOTAL                                    409      8    98%
 ============================================== short test summary info ===============================================
 SKIPPED [1] tests/integration/test_sandbox_mercadopago.py:18: defina MP_ACCESS_TOKEN com credenciais de teste para rodar no sandbox
 XFAIL tests/unit/test_carrinho.py::test_tipos_de_meia_para_pcd[acompanhante-pcd-pendente] - meia do acompanhante de PcD ainda não implementada
-89 passed, 1 skipped, 1 xfailed in 3.40s
+89 passed, 1 skipped, 1 xfailed in 3.55s
