@@ -1,0 +1,86 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.45, ranksep=0.6, bgcolor="white", dpi=200];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, color="#444444"];
+
+  Jogo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef6f0">
+   <tr><td bgcolor="#0f5132"><font color="white"><b>Jogo</b></font></td></tr>
+   <tr><td align="left">- id: str<br align="left"/>- mandante: str<br align="left"/>- visitante: str<br align="left"/>- estadio: str<br align="left"/>- inicio: datetime<br align="left"/>- abertura_vendas: datetime<br align="left"/>- meias_lei_vendidas: int<br align="left"/></td></tr>
+   <tr><td align="left">+ capacidade_total(): int<br align="left"/>+ limite_meias_lei(): int<br align="left"/>+ meias_lei_disponiveis(): int<br align="left"/>+ vendas_abertas(agora): bool<br align="left"/></td></tr></table>>];
+
+  Setor [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef6f0">
+   <tr><td bgcolor="#0f5132"><font color="white"><b>Setor</b></font></td></tr>
+   <tr><td align="left">- nome: str<br align="left"/>- preco_inteira: float<br align="left"/>- capacidade: int<br align="left"/>- assentos_ocupados: set[int]<br align="left"/></td></tr>
+   <tr><td align="left">+ assentos_livres(): int<br align="left"/>+ reservar_assentos(qtd): list[int]<br align="left"/>+ liberar_assentos(lista)<br align="left"/></td></tr></table>>];
+
+  Torcedor [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef6f0">
+   <tr><td bgcolor="#0f5132"><font color="white"><b>Torcedor</b></font></td></tr>
+   <tr><td align="left">- nome: str<br align="left"/>- cpf: str<br align="left"/>- email: str<br align="left"/>- data_nascimento: date<br align="left"/>- socio: bool<br align="left"/></td></tr></table>>];
+
+  TipoIngresso [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#fff8e6">
+   <tr><td bgcolor="#93370d"><font color="white"><b>«enum» TipoIngresso</b></font></td></tr>
+   <tr><td align="left">INTEIRA<br align="left"/>MEIA_ESTUDANTE<br align="left"/>MEIA_PCD<br align="left"/>MEIA_JOVEM_BAIXA_RENDA<br align="left"/>MEIA_IDOSO<br align="left"/></td></tr>
+   <tr><td align="left">+ eh_meia(): bool<br align="left"/>+ conta_na_cota_lei_12933(): bool<br align="left"/></td></tr></table>>];
+
+  Carrinho [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef3fb">
+   <tr><td bgcolor="#1d4ed8"><font color="white"><b>Carrinho</b></font></td></tr>
+   <tr><td align="left">- itens: list[ItemCarrinho]<br align="left"/>- relogio: Callable<br align="left"/></td></tr>
+   <tr><td align="left">+ adicionar(setor, tipo, qtd): ItemCarrinho<br align="left"/>+ remover(setor, tipo)<br align="left"/>+ valor_total(): float<br align="left"/>+ quantidade_total(): int<br align="left"/></td></tr></table>>];
+
+  ItemCarrinho [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef3fb">
+   <tr><td bgcolor="#1d4ed8"><font color="white"><b>ItemCarrinho</b></font></td></tr>
+   <tr><td align="left">- setor: str<br align="left"/>- tipo: TipoIngresso<br align="left"/>- quantidade: int<br align="left"/>- preco_unitario: float<br align="left"/></td></tr>
+   <tr><td align="left">+ subtotal(): float<br align="left"/></td></tr></table>>];
+
+  CalculadoraPreco [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef3fb">
+   <tr><td bgcolor="#1d4ed8"><font color="white"><b>CalculadoraPreco</b></font></td></tr>
+   <tr><td align="left">+ preco_unitario(preco, tipo, socio): float<br align="left"/></td></tr></table>>];
+
+  CheckoutService [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef3fb">
+   <tr><td bgcolor="#1d4ed8"><font color="white"><b>CheckoutService</b></font></td></tr>
+   <tr><td align="left">+ finalizar_compra(carrinho, token, metodo, parcelas): Pedido<br align="left"/>+ comprovante(pedido, jogo): str<br align="left"/></td></tr></table>>];
+
+  Gateway [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f5">
+   <tr><td bgcolor="#52525b"><font color="white"><b>«interface» GatewayPagamento</b></font></td></tr>
+   <tr><td align="left">+ criar_pagamento(payload): dict<br align="left"/></td></tr></table>>];
+
+  MercadoPagoClient [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f5">
+   <tr><td bgcolor="#52525b"><font color="white"><b>MercadoPagoClient</b></font></td></tr>
+   <tr><td align="left">- config: MercadoPagoConfig<br align="left"/></td></tr>
+   <tr><td align="left">+ criar_pagamento(payload): dict<br align="left"/>+ listar_meios_pagamento(): list<br align="left"/></td></tr></table>>];
+
+  GatewaySimulado [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#f4f4f5">
+   <tr><td bgcolor="#52525b"><font color="white"><b>GatewaySimulado</b></font></td></tr>
+   <tr><td align="left">+ criar_pagamento(payload): dict<br align="left"/></td></tr></table>>];
+
+  Pedido [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef6f0">
+   <tr><td bgcolor="#0f5132"><font color="white"><b>Pedido</b></font></td></tr>
+   <tr><td align="left">- id: str<br align="left"/>- jogo_id: str<br align="left"/>- cpf_comprador: str<br align="left"/>- valor_total: float<br align="left"/>- status: StatusPedido<br align="left"/>- id_transacao_gateway: str<br align="left"/></td></tr>
+   <tr><td align="left">+ quantidade_ingressos(): int<br align="left"/></td></tr></table>>];
+
+  Ingresso [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef6f0">
+   <tr><td bgcolor="#0f5132"><font color="white"><b>Ingresso</b></font></td></tr>
+   <tr><td align="left">- codigo: str<br align="left"/>- setor: str<br align="left"/>- assento: int<br align="left"/>- tipo: TipoIngresso<br align="left"/>- valor: float<br align="left"/></td></tr></table>>];
+
+  Repositorio [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#eef3fb">
+   <tr><td bgcolor="#1d4ed8"><font color="white"><b>RepositorioEmMemoria</b></font></td></tr>
+   <tr><td align="left">- jogos: dict[str, Jogo]<br align="left"/>- pedidos: list[Pedido]<br align="left"/></td></tr>
+   <tr><td align="left">+ obter_jogo(id): Jogo<br align="left"/>+ salvar_pedido(pedido)<br align="left"/>+ ingressos_comprados(jogo_id, cpf): int<br align="left"/></td></tr></table>>];
+
+  Jogo -> Setor [arrowtail=diamond, dir=back, headlabel="1..*", taillabel="1"];
+  Carrinho -> ItemCarrinho [arrowtail=diamond, dir=back, headlabel="0..*"];
+  Carrinho -> Jogo [arrowhead=vee, label=" para"];
+  Carrinho -> Torcedor [arrowhead=vee, label=" comprador"];
+  Carrinho -> CalculadoraPreco [arrowhead=vee, style=dashed, label=" usa"];
+  Carrinho -> Repositorio [arrowhead=vee, style=dashed, label=" consulta"];
+  ItemCarrinho -> TipoIngresso [arrowhead=vee, style=dashed];
+  CheckoutService -> Carrinho [arrowhead=vee, style=dashed, label=" recebe"];
+  CheckoutService -> Gateway [arrowhead=vee, label=" cobra via"];
+  CheckoutService -> Pedido [arrowhead=vee, style=dashed, label=" cria"];
+  CheckoutService -> Repositorio [arrowhead=vee, label=" salva em"];
+  MercadoPagoClient -> Gateway [arrowhead=onormal, style=dashed];
+  GatewaySimulado -> Gateway [arrowhead=onormal, style=dashed];
+  Pedido -> Ingresso [arrowtail=diamond, dir=back, headlabel="0..*"];
+  Ingresso -> TipoIngresso [arrowhead=vee, style=dashed];
+  Repositorio -> Jogo [arrowtail=odiamond, dir=back, headlabel="0..*"];
+}
