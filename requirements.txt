@@ -7,3 +7,4 @@ pytest-cov==7.1.0
 responses==0.26.3
 playwright==1.65.3
 pytest-playwright==0.10.0
+segno==1.6.6

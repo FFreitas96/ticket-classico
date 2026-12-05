@@ -1,43 +1,136 @@
 {% extends "base.html" %}
-{% block titulo %}{{ jogo.descricao }} - TicketClássico{% endblock %}
+{% from "_componentes.html" import escudo_svg, icone %}
+{% block titulo %}{{ jogo.descricao }} — TicketClássico{% endblock %}
 {% block conteudo %}
-<h1>{{ jogo.descricao }}</h1>
-<p class="muted">{{ jogo.estadio }} · {{ jogo.inicio.strftime('%d/%m/%Y %H:%M') }}</p>
+{% set formas = [
+  ['M70 42 Q210 -4 350 42 L328 80 Q210 46 92 80 Z'],
+  ['M70 258 Q210 304 350 258 L328 220 Q210 254 92 220 Z'],
+  ['M58 58 L80 92 Q66 150 80 208 L58 242 Q16 150 58 58 Z', 'M362 58 L340 92 Q354 150 340 208 L362 242 Q404 150 362 58 Z'],
+] %}
+{% set rotulos = [[210, 47, 0], [210, 263, 0], [50, 150, -90]] %}
+{% set setor_atual = form.get('setor') or (jogo.setores|list|first) %}
 
-{% if erro %}<div class="alerta erro" role="alert" data-testid="erro">{{ erro }}</div>{% endif %}
-
-<div class="card">
-  <h2>Preços por setor</h2>
-  <table data-testid="tabela-precos">
-    <tr><th>Setor</th><th>Inteira</th><th>Meia</th><th>Lugares livres</th></tr>
-    {% for nome, setor in jogo.setores.items() %}
-    <tr><td>{{ nome }}</td><td>{{ precos[nome]['INTEIRA']|brl }}</td>
-        <td>{{ precos[nome]['MEIA_ESTUDANTE']|brl }}</td><td>{{ setor.assentos_livres() }}</td></tr>
-    {% endfor %}
-  </table>
-  <p class="info" data-testid="cota-meia">Meia-entrada (Lei 12.933/2013): {{ jogo.meias_lei_disponiveis }} de {{ jogo.limite_meias_lei }} disponíveis.
-     Sócio-torcedor tem 20% na inteira (não cumulativo com meia). Limite de {{ limite }} ingressos por CPF.</p>
-</div>
-
-{% if aberto %}
-<form class="card" method="post" action="/jogo/{{ jogo.id }}/comprar">
-  <h2>Comprar</h2>
-  <div class="grid">
-    <div><label for="nome">Nome completo</label><input id="nome" name="nome" value="{{ form.get('nome','') }}" required></div>
-    <div><label for="cpf">CPF</label><input id="cpf" name="cpf" placeholder="000.000.000-00" value="{{ form.get('cpf','') }}" required></div>
-    <div><label for="email">E-mail</label><input id="email" name="email" type="email" value="{{ form.get('email','') }}" required></div>
-    <div><label for="nascimento">Data de nascimento</label><input id="nascimento" name="nascimento" type="date" value="{{ form.get('nascimento','') }}"></div>
-    <div><label for="setor">Setor</label>
-      <select id="setor" name="setor">{% for nome in jogo.setores %}<option {% if form.get('setor')==nome %}selected{% endif %}>{{ nome }}</option>{% endfor %}</select></div>
-    <div><label for="tipo">Tipo de ingresso</label>
-      <select id="tipo" name="tipo">{% for t in tipos %}<option value="{{ t.value }}" {% if form.get('tipo')==t.value %}selected{% endif %}>{{ t.rotulo }}</option>{% endfor %}</select></div>
-    <div><label for="quantidade">Quantidade</label><input id="quantidade" name="quantidade" type="number" min="1" max="{{ limite }}" value="{{ form.get('quantidade','1') }}"></div>
-    <div><label for="titular">Nome no cartão (sandbox: APRO, CONT, OTHE, FUND)</label><input id="titular" name="titular" value="{{ form.get('titular','') }}" required></div>
-    <div class="check"><input id="socio" name="socio" type="checkbox" {% if form.get('socio') %}checked{% endif %}><label for="socio">Sou sócio-torcedor</label></div>
+<section class="jogo-topo" aria-labelledby="titulo-jogo">
+  <div class="jogo-topo-interno">
+    <div class="jogo-confronto">
+      {{ escudo_svg(jogo.mandante, 52) }}
+      <h1 id="titulo-jogo">{{ jogo.mandante }} <span>×</span> {{ jogo.visitante }}</h1>
+      {{ escudo_svg(jogo.visitante, 52) }}
+    </div>
+    <ul class="hero-detalhes hero-detalhes-compacto">
+      <li><span class="selo selo-{{ situacao.tom }} selo-pequeno">{{ situacao.texto }}</span></li>
+      <li>{{ icone('trofeu') }} {{ jogo.campeonato or 'Amistoso' }}</li>
+      <li>{{ icone('calendario') }} {{ jogo.inicio|data_curta }}, {{ jogo.inicio.strftime('%H:%M') }}</li>
+      <li>{{ icone('local') }} {{ jogo.estadio }}</li>
+    </ul>
   </div>
-  <p><button class="btn" type="submit">Pagar</button></p>
-</form>
-{% else %}
-<div class="alerta pendente">As vendas para este jogo não estão abertas.</div>
-{% endif %}
+</section>
+
+<div class="jogo-grade">
+  <section class="painel painel-mapa" aria-labelledby="titulo-mapa">
+    <h2 id="titulo-mapa">Escolha onde assistir</h2>
+    <svg class="mapa" viewBox="0 0 420 300" role="group" aria-label="Mapa do estádio">
+      <rect x="100" y="88" width="220" height="124" rx="6" class="gramado"/>
+      <g class="linhas-campo" aria-hidden="true">
+        <rect x="108" y="96" width="204" height="108" rx="2"/>
+        <line x1="210" y1="96" x2="210" y2="204"/>
+        <circle cx="210" cy="150" r="18"/>
+        <rect x="108" y="124" width="26" height="52"/><rect x="286" y="124" width="26" height="52"/>
+      </g>
+      {% for nome, setor in jogo.setores.items() %}{% set i = loop.index0 % 3 %}
+      <g class="setor setor-{{ faixas[nome] }}" data-setor="{{ nome }}" role="button"
+         tabindex="{{ -1 if faixas[nome] == 'esgotado' else 0 }}"
+         aria-pressed="{{ 'true' if nome == setor_atual else 'false' }}"
+         aria-disabled="{{ 'true' if faixas[nome] == 'esgotado' else 'false' }}"
+         aria-label="{{ nome }}: {{ setor.assentos_livres() }} lugares livres, inteira {{ precos[nome]['INTEIRA']|brl }}"
+         data-testid="mapa-{{ loop.index }}">
+        {% for d in formas[i] %}<path d="{{ d }}"/>{% endfor %}
+        <text x="{{ rotulos[i][0] }}" y="{{ rotulos[i][1] }}" transform="rotate({{ rotulos[i][2] }} {{ rotulos[i][0] }} {{ rotulos[i][1] }})" text-anchor="middle" aria-hidden="true">{{ nome }}</text>
+      </g>
+      {% endfor %}
+    </svg>
+
+    <ul class="legenda" data-testid="tabela-precos">
+      {% for nome, setor in jogo.setores.items() %}
+      <li>
+        <button type="button" class="legenda-item legenda-{{ faixas[nome] }}" data-setor="{{ nome }}"
+                aria-pressed="{{ 'true' if nome == setor_atual else 'false' }}" {% if faixas[nome] == 'esgotado' %}disabled{% endif %}>
+          <span class="legenda-cor" aria-hidden="true"></span>
+          <span class="legenda-nome">{{ nome }}</span>
+          <span class="legenda-precos"><strong>{{ precos[nome]['INTEIRA']|brl }}</strong> inteira, {{ precos[nome]['MEIA_ESTUDANTE']|brl }} meia</span>
+          <span class="legenda-lugares">{% if setor.assentos_livres() %}{{ setor.assentos_livres() }} lugares livres{% else %}Esgotado{% endif %}</span>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="nota" data-testid="cota-meia">Meia-entrada (Lei 12.933/2013): {{ jogo.meias_lei_disponiveis }} de {{ jogo.limite_meias_lei }} disponíveis.</p>
+  </section>
+
+  <section class="painel painel-compra" aria-labelledby="titulo-compra">
+    {% if erro %}<div class="alerta alerta-erro" role="alert" data-testid="erro">{{ erro }}</div>{% endif %}
+    {% if aberto %}
+    <form method="post" action="/jogo/{{ jogo.id }}/comprar" data-compra data-cotacao-url="/jogo/{{ jogo.id }}/cotacao">
+      <h2 id="titulo-compra">Seus ingressos</h2>
+      <div class="campos">
+        <div class="campo"><label for="setor">Setor</label>
+          <select id="setor" name="setor">{% for nome, setor in jogo.setores.items() %}<option value="{{ nome }}" {% if nome == setor_atual %}selected{% endif %} {% if not setor.assentos_livres() %}disabled{% endif %}>{{ nome }}</option>{% endfor %}</select></div>
+        <div class="campo"><label for="tipo">Tipo de ingresso</label>
+          <select id="tipo" name="tipo">{% for t in tipos %}<option value="{{ t.value }}" {% if form.get('tipo')==t.value %}selected{% endif %}>{{ t.rotulo }}</option>{% endfor %}</select></div>
+        <div class="campo"><label for="quantidade">Quantidade</label>
+          <div class="contador">
+            <button type="button" data-passo="-1" aria-label="Um ingresso a menos">−</button>
+            <input id="quantidade" name="quantidade" type="number" inputmode="numeric" min="1" max="{{ limite }}" value="{{ form.get('quantidade','1') }}">
+            <button type="button" data-passo="1" aria-label="Um ingresso a mais">+</button>
+          </div>
+          <p class="dica">Até {{ limite }} por CPF neste jogo.</p></div>
+        <label class="check"><input id="socio" name="socio" type="checkbox" {% if form.get('socio') %}checked{% endif %}> Sou sócio-torcedor <span class="dica">(20% na inteira, não soma com meia)</span></label>
+      </div>
+
+      <h3 class="subtitulo">Quem vai comprar</h3>
+      <div class="campos campos-2">
+        <div class="campo campo-largo"><label for="nome">Nome completo</label><input id="nome" name="nome" value="{{ form.get('nome','') }}" autocomplete="name" required></div>
+        <div class="campo"><label for="cpf">CPF</label><input id="cpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric" value="{{ form.get('cpf','') }}" required></div>
+        <div class="campo"><label for="nascimento">Data de nascimento</label><input id="nascimento" name="nascimento" type="date" value="{{ form.get('nascimento','') }}"></div>
+        <div class="campo campo-largo"><label for="email">E-mail</label><input id="email" name="email" type="email" value="{{ form.get('email','') }}" autocomplete="email" required></div>
+      </div>
+      <p class="dica">A data de nascimento é obrigatória para meia de pessoa idosa e de jovem de baixa renda.</p>
+      <button class="botao botao-primario botao-largo" type="button" data-abrir-checkout>Revisar pedido</button>
+
+      <dialog class="checkout" data-checkout aria-labelledby="titulo-checkout">
+        <div class="checkout-topo">
+          <h2 id="titulo-checkout">Revise e pague</h2>
+          <p class="cronometro" data-testid="cronometro">{{ icone('cronometro') }} <span>Conclua em</span> <strong data-tempo>10:00</strong></p>
+        </div>
+        <dl class="resumo" data-testid="resumo">
+          <div><dt>Jogo</dt><dd>{{ jogo.descricao }}</dd></div>
+          <div><dt>Setor</dt><dd data-resumo="setor">—</dd></div>
+          <div><dt>Ingresso</dt><dd data-resumo="tipo">—</dd></div>
+          <div><dt>Quantidade</dt><dd data-resumo="quantidade">—</dd></div>
+          <div><dt>Preço unitário</dt><dd data-resumo="preco_unitario_brl">—</dd></div>
+          <div class="resumo-total"><dt>Total</dt><dd data-resumo="total_brl" data-testid="resumo-total">—</dd></div>
+        </dl>
+        <p class="alerta alerta-erro" data-erro-cotacao hidden></p>
+
+        <fieldset class="formas">
+          <legend>Forma de pagamento</legend>
+          <label class="forma"><input type="radio" name="forma" value="cartao" checked> {{ icone('cartao') }} Cartão de crédito</label>
+          <label class="forma"><input type="radio" name="forma" value="pix"> PIX</label>
+        </fieldset>
+        <div class="campo" data-pagamento="cartao"><label for="titular">Nome no cartão <span class="dica">(sandbox: APRO aprova, CONT deixa pendente, OTHE ou FUND recusam)</span></label>
+          <input id="titular" name="titular" value="{{ form.get('titular','') }}" autocomplete="cc-name" required></div>
+        <p class="alerta alerta-info" data-pagamento="pix" hidden>O PIX ainda não está disponível: a conta que recebe os pagamentos não tem chave PIX cadastrada. Use cartão de crédito.</p>
+        <p class="alerta alerta-aviso" data-tempo-esgotado hidden>O tempo para concluir acabou. Volte e revise o pedido de novo.</p>
+        <p class="dica">Limite por CPF, cota de meia e lugares livres são conferidos de novo na hora do pagamento.</p>
+        <div class="checkout-acoes">
+          <button type="button" class="botao botao-secundario" data-fechar-checkout>Voltar</button>
+          <button type="submit" class="botao botao-primario" data-pagar>Pagar <span data-resumo="total_brl"></span></button>
+        </div>
+      </dialog>
+    </form>
+    {% else %}
+    <h2 id="titulo-compra">Seus ingressos</h2>
+    <div class="alerta alerta-aviso">As vendas para este jogo não estão abertas{% if agora < jogo.abertura_vendas %}; elas começam em {{ jogo.abertura_vendas.strftime('%d/%m às %H:%M') }}{% endif %}.</div>
+    {% endif %}
+  </section>
+</div>
 {% endblock %}

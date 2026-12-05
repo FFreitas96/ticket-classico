@@ -86,6 +86,7 @@ class Jogo:
     abertura_vendas: datetime
     setores: dict[str, Setor]
     meias_lei_vendidas: int = 0
+    campeonato: str = ""
 
     def __post_init__(self) -> None:
         if self.abertura_vendas > self.inicio - ANTECEDENCIA_MINIMA_VENDAS:
@@ -100,6 +101,17 @@ class Jogo:
     @property
     def capacidade_total(self) -> int:
         return sum(s.capacidade for s in self.setores.values())
+
+    @property
+    def lugares_livres(self) -> int:
+        return sum(s.assentos_livres() for s in self.setores.values())
+
+    @property
+    def percentual_vendido(self) -> int:
+        """Percentual de lugares ocupados (0 a 100), usado na barra de disponibilidade."""
+        if self.capacidade_total == 0:
+            return 100
+        return round(100 * (self.capacidade_total - self.lugares_livres) / self.capacidade_total)
 
     @property
     def limite_meias_lei(self) -> int:

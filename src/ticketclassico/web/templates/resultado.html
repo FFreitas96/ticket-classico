@@ -1,26 +1,58 @@
 {% extends "base.html" %}
+{% from "_componentes.html" import escudo_svg, icone %}
+{% block titulo %}Pedido {{ pedido.id }} — TicketClássico{% endblock %}
 {% block conteudo %}
-<h1>{{ jogo.descricao }}</h1>
-{% if pedido.status.value == 'PAGO' %}
-  <div class="alerta ok" data-testid="status">Pagamento aprovado! Seus ingressos foram emitidos.</div>
-{% elif pedido.status.value == 'AGUARDANDO_PAGAMENTO' %}
-  <div class="alerta pendente" data-testid="status">Pagamento em análise. Seus lugares estão reservados.</div>
-{% else %}
-  <div class="alerta erro" data-testid="status">Pagamento recusado. Nenhum ingresso foi emitido.</div>
-{% endif %}
+<div class="resultado">
+  {% if pedido.status.value == 'PAGO' %}
+    <div class="alerta alerta-sucesso alerta-grande" data-testid="status">Pagamento aprovado! Seus ingressos foram emitidos.</div>
+  {% elif pedido.status.value == 'AGUARDANDO_PAGAMENTO' %}
+    <div class="alerta alerta-aviso alerta-grande" data-testid="status">Pagamento em análise. Seus lugares estão reservados.</div>
+  {% else %}
+    <div class="alerta alerta-erro alerta-grande" data-testid="status">Pagamento recusado. Nenhum ingresso foi emitido.</div>
+  {% endif %}
 
-<div class="card" data-testid="comprovante">
-  <h2>Comprovante</h2>
-  <p>Pedido <strong>{{ pedido.id }}</strong> · CPF {{ cpf_mascarado }} · Transação {{ pedido.id_transacao_gateway }}</p>
-  <p>Total: <strong data-testid="total">{{ pedido.valor_total|brl }}</strong></p>
   {% if pedido.ingressos %}
-  <table>
-    <tr><th>Ingresso</th><th>Setor</th><th>Assento</th><th>Tipo</th><th>Valor</th></tr>
+  <h2 class="resultado-titulo">{% if qrs %}Seus ingressos{% else %}Lugares reservados{% endif %}</h2>
+  {% if qrs %}<p class="dica">Toque em um ingresso para ampliar o QR Code na entrada do estádio.</p>{% endif %}
+  <div class="carteira">
     {% for i in pedido.ingressos %}
-    <tr data-testid="ingresso"><td>{{ i.codigo }}</td><td>{{ i.setor }}</td><td>{{ i.assento }}</td><td>{{ i.tipo.rotulo }}</td><td>{{ i.valor|brl }}</td></tr>
+    <button type="button" class="ingresso" data-testid="ingresso" {% if qrs %}data-abrir-ingresso="{{ i.codigo }}"{% else %}disabled{% endif %}
+            aria-label="Ingresso {{ loop.index }}: {{ i.setor }}, assento {{ i.assento }}">
+      <span class="ingresso-principal">
+        <span class="ingresso-confronto">{{ escudo_svg(jogo.mandante, 28) }} <strong>{{ jogo.mandante }} × {{ jogo.visitante }}</strong> {{ escudo_svg(jogo.visitante, 28) }}</span>
+        <span class="ingresso-quando">{{ jogo.inicio|data_curta }}, {{ jogo.inicio.strftime('%H:%M') }}, {{ jogo.estadio }}</span>
+        <span class="ingresso-dados">
+          <span><small>Setor</small>{{ i.setor }}</span>
+          <span><small>Assento</small><b class="ingresso-assento">{{ i.assento }}</b></span>
+          <span><small>Tipo</small>{{ i.tipo.rotulo }}</span>
+          <span><small>Valor</small>{{ i.valor|brl }}</span>
+        </span>
+      </span>
+      <span class="ingresso-canhoto">
+        {% if qrs %}<span class="qr" data-testid="qr">{{ qrs[i.codigo]|safe }}</span>{% else %}<span class="qr-pendente">Aguardando confirmação do pagamento</span>{% endif %}
+        <small class="ingresso-codigo">{{ i.codigo }}</small>
+      </span>
+    </button>
     {% endfor %}
-  </table>
+  </div>
+  {% endif %}
+
+  <section class="painel comprovante" data-testid="comprovante" aria-labelledby="titulo-comprovante">
+    <h2 id="titulo-comprovante">Comprovante</h2>
+    <dl class="resumo">
+      <div><dt>Pedido</dt><dd>{{ pedido.id }}</dd></div>
+      <div><dt>CPF</dt><dd>{{ cpf_mascarado }}</dd></div>
+      <div><dt>Transação</dt><dd>{{ pedido.id_transacao_gateway }}</dd></div>
+      <div class="resumo-total"><dt>Total</dt><dd data-testid="total">{{ pedido.valor_total|brl }}</dd></div>
+    </dl>
+  </section>
+  <a class="botao botao-secundario" href="/">Voltar aos jogos</a>
+
+  {% if qrs %}
+  <dialog class="ingresso-ampliado" data-ingresso-ampliado aria-label="Ingresso ampliado">
+    <div data-ingresso-conteudo></div>
+    <button type="button" class="botao botao-secundario" data-fechar-ingresso>Fechar</button>
+  </dialog>
   {% endif %}
 </div>
-<a class="btn" href="/">Voltar aos jogos</a>
 {% endblock %}

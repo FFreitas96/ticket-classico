@@ -44,15 +44,26 @@ def _setores(sol: int, sombra: int, cadeira: int) -> dict[str, Setor]:
     }
 
 
+def _ocupar(jogo: Jogo, ocupados: dict[str, int]) -> Jogo:
+    """Simula vendas anteriores para a demonstração (barras de disponibilidade e mapa)."""
+    for nome, quantidade in ocupados.items():
+        jogo.setores[nome].reservar_assentos(quantidade)
+    return jogo
+
+
 def criar_repositorio_demo(agora: datetime | None = None) -> RepositorioEmMemoria:
     """Jogos fictícios para a demonstração e para os testes de interface."""
     agora = agora or datetime.now()
     hoje_19h = agora.replace(hour=19, minute=0, second=0, microsecond=0)
     repo = RepositorioEmMemoria()
-    repo.adicionar_jogo(Jogo("CAM-TRE", "Campinense", "Treze", "Estádio Amigão",
-                             hoje_19h + timedelta(days=7), agora - timedelta(days=2), _setores(60, 40, 20)))
-    repo.adicionar_jogo(Jogo("TRE-BOT", "Treze", "Botafogo-PB", "Estádio Amigão",
-                             hoje_19h + timedelta(days=14), agora - timedelta(days=1), _setores(50, 30, 20)))
-    repo.adicionar_jogo(Jogo("SOU-CAM", "Sousa", "Campinense", "Estádio Marizão",
-                             hoje_19h + timedelta(days=21), agora + timedelta(days=3), _setores(40, 30, 10)))
+    repo.adicionar_jogo(_ocupar(
+        Jogo("CAM-TRE", "Campinense", "Treze", "Estádio Amigão", hoje_19h + timedelta(days=7),
+             agora - timedelta(days=2), _setores(60, 40, 20), campeonato="Campeonato Paraibano"),
+        {"Arquibancada Sol": 30, "Arquibancada Sombra": 18, "Cadeira Coberta": 17}))
+    repo.adicionar_jogo(_ocupar(
+        Jogo("TRE-BOT", "Treze", "Botafogo-PB", "Estádio Amigão", hoje_19h + timedelta(days=14),
+             agora - timedelta(days=1), _setores(50, 30, 20), campeonato="Campeonato Paraibano"),
+        {"Arquibancada Sol": 46, "Arquibancada Sombra": 27, "Cadeira Coberta": 18}))
+    repo.adicionar_jogo(Jogo("SOU-CAM", "Sousa", "Campinense", "Estádio Marizão", hoje_19h + timedelta(days=21),
+                             agora + timedelta(days=3), _setores(40, 30, 10), campeonato="Copa do Nordeste"))
     return repo

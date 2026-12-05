@@ -18,7 +18,11 @@ playwright install chromium        # só na primeira vez (navegador dos testes d
 PYTHONPATH=src python -m ticketclassico.web.app        # Windows (PowerShell): $env:PYTHONPATH="src"; python -m ticketclassico.web.app
 ```
 
-No formulário de compra, o campo **Nome no cartão** imita o sandbox do Mercado Pago:
+A interface tem tema escuro (padrão) e claro, busca e filtros de jogos, mapa de setores clicável,
+checkout com resumo e cronômetro e ingresso digital com QR Code. Fontes e QR Code são gerados
+localmente, sem depender de internet.
+
+No checkout, o campo **Nome no cartão** imita o sandbox do Mercado Pago:
 `APRO` = aprovado, `CONT` = pendente, `OTHE` = recusado, `FUND` = recusado por saldo.
 
 ## Como testar
@@ -47,6 +51,9 @@ src/ticketclassico/
   gateway_simulado.py   gateway local que imita o sandbox (APRO/CONT/OTHE/FUND)
   repositorio.py        repositório em memória + jogos de demonstração
   web/                  aplicação Flask
+    apresentacao.py     escudos, selos, faixas do mapa e QR Code (só para as telas)
+    templates/          páginas Jinja (início, jogo com mapa e checkout, ingressos)
+    static/             CSS, JavaScript e fontes embutidas (Chakra Petch e Inter, licença OFL)
 tests/
   unit/                 5 arquivos, testes parametrizados (inclusive via CSV)
   integration/          checkout x Mercado Pago, fluxo bottom-up, web x backend, sandbox opcional

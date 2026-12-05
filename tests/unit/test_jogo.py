@@ -45,3 +45,11 @@ def test_reservar_alem_da_capacidade_lanca_erro():
     setor = Setor("Cadeira", 100.0, 1)
     with pytest.raises(CapacidadeEsgotadaError):
         setor.reservar_assentos(2)
+
+
+def test_percentual_vendido_e_lugares_livres(criar_jogo):
+    jogo = criar_jogo(sol=10, sombra=10, cadeira=5)
+    jogo.setores["Arquibancada Sol"].reservar_assentos(10)
+
+    assert jogo.lugares_livres == 15
+    assert jogo.percentual_vendido == 40

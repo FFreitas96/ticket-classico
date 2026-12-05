@@ -58,3 +58,25 @@ def test_gateway_fora_do_ar_mostra_mensagem_amigavel_503(repositorio, relogio, n
 def test_pagina_do_jogo_informa_cota_de_meia(cliente):
     html = cliente.get("/jogo/TST-01").get_data(as_text=True)
     assert "Meia-entrada (Lei 12.933/2013): 10 de 10 disponíveis" in html
+
+
+def test_cotacao_usa_a_mesma_regra_de_preco_do_dominio(cliente):
+    resp = cliente.get("/jogo/TST-01/cotacao?setor=Cadeira Coberta&tipo=INTEIRA&quantidade=2&socio=1")
+
+    dados = resp.get_json()
+    assert resp.status_code == 200
+    assert dados["preco_unitario"] == 80.00          # 100 - 20% de sócio
+    assert dados["total_brl"] == "R$ 160,00"
+
+
+@pytest.mark.parametrize(
+    "consulta",
+    ["setor=Camarote&tipo=INTEIRA&quantidade=1", "setor=Cadeira Coberta&tipo=VIP&quantidade=1",
+     "setor=Cadeira Coberta&tipo=INTEIRA&quantidade=0"],
+    ids=["setor-inexistente", "tipo-invalido", "quantidade-zero"],
+)
+def test_cotacao_invalida_responde_422(cliente, consulta):
+    resp = cliente.get(f"/jogo/TST-01/cotacao?{consulta}")
+
+    assert resp.status_code == 422
+    assert "erro" in resp.get_json()
