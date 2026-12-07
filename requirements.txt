@@ -1,0 +1,10 @@
+# Versões fixas: as mesmas validadas na execução da equipe (Windows, Python 3.11.9).
+# Para atualizar: pip install -U <pacote>, rodar a suíte inteira e só então mudar a versão aqui.
+flask==3.1.3
+requests==2.34.2
+pytest==9.2.0
+pytest-cov==7.1.0
+responses==0.26.3
+playwright==1.65.3
+pytest-playwright==0.10.0
+segno==1.6.6

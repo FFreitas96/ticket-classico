@@ -1,0 +1,26 @@
+.................s...........................x.............................................                    [100%]
+=================================================== tests coverage ===================================================
+__________________________________ coverage: platform linux, python 3.13.18-final-0 __________________________________
+
+Name                                       Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------
+src/ticketclassico/__init__.py                 0      0   100%
+src/ticketclassico/carrinho.py                57      0   100%
+src/ticketclassico/checkout_service.py        48      0   100%
+src/ticketclassico/config.py                   7      0   100%
+src/ticketclassico/excecoes.py                22      0   100%
+src/ticketclassico/formatacao.py               3      0   100%
+src/ticketclassico/gateway_simulado.py        10      0   100%
+src/ticketclassico/mercadopago_client.py      26      7    73%   31-37
+src/ticketclassico/modelos.py                106      0   100%
+src/ticketclassico/precificacao.py            34      0   100%
+src/ticketclassico/repositorio.py             29      0   100%
+src/ticketclassico/validadores.py             20      0   100%
+src/ticketclassico/web/__init__.py             0      0   100%
+src/ticketclassico/web/app.py                 47      1    98%   68
+------------------------------------------------------------------------
+TOTAL                                        409      8    98%
+============================================== short test summary info ===============================================
+SKIPPED [1] tests/integration/test_sandbox_mercadopago.py:18: defina MP_ACCESS_TOKEN com credenciais de teste para rodar no sandbox
+XFAIL tests/unit/test_carrinho.py::test_tipos_de_meia_para_pcd[acompanhante-pcd-pendente] - meia do acompanhante de PcD ainda não implementada
+89 passed, 1 skipped, 1 xfailed in 3.40s

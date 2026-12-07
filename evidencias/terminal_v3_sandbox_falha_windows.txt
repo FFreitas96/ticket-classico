@@ -1,0 +1,28 @@
+(.venv) PS C:\Users\felip\OneDrive\Desktop\ticket-classico> pytest -m sandbox -v
+=============================================================== test session starts ================================================================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\felip\OneDrive\Desktop\ticket-classico\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\felip\OneDrive\Desktop\ticket-classico
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, playwright-0.10.0
+collected 91 items / 90 deselected / 1 selected
+
+tests/integration/test_sandbox_mercadopago.py::test_sandbox_lista_meios_de_pagamento_com_pix_e_visa FAILED                                    [100%]
+
+===================================================================== FAILURES =====================================================================
+_______________________________________________ test_sandbox_lista_meios_de_pagamento_com_pix_e_visa _______________________________________________
+
+    def test_sandbox_lista_meios_de_pagamento_com_pix_e_visa():
+        client = MercadoPagoClient(MercadoPagoConfig())
+        ids = {m["id"] for m in client.listar_meios_pagamento()}
+>       assert {"pix", "visa"} <= ids
+E       AssertionError: assert {'pix', 'visa'} <= {'account_mon...e_todos', ...}
+E
+E         Extra items in the left set:
+E         'pix'
+
+tests\integration\test_sandbox_mercadopago.py:21: AssertionError
+============================================================= short test summary info ==============================================================
+FAILED tests/integration/test_sandbox_mercadopago.py::test_sandbox_lista_meios_de_pagamento_com_pix_e_visa - AssertionError: assert {'pix', 'visa'} <= {'account_mon...e_todos', ...}
+========================================================= 1 failed, 90 deselected in 1.35s =========================================================

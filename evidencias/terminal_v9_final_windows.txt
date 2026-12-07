@@ -1,0 +1,47 @@
+=============================================================== test session starts ================================================================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\felip\OneDrive\Desktop\ticket-classico
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, playwright-0.10.0
+collected 123 items
+
+tests\e2e\test_compra_ui.py ............                                                                                                      [  9%]
+tests\integration\test_checkout_mercadopago.py .....                                                                                          [ 13%]
+tests\integration\test_fluxo_venda.py ........                                                                                                [ 20%]
+tests\integration\test_sandbox_mercadopago.py ..x                                                                                             [ 22%]
+tests\integration\test_web_backend.py .........                                                                                               [ 30%]
+tests\unit\test_apresentacao.py .................                                                                                             [ 43%]
+tests\unit\test_carrinho.py ......................x                                                                                           [ 62%]
+tests\unit\test_elegibilidade_meia.py ..............                                                                                          [ 73%]
+tests\unit\test_jogo.py .......                                                                                                               [ 79%]
+tests\unit\test_precificacao.py ............                                                                                                  [ 89%]
+tests\unit\test_validador_cpf.py .............                                                                                                [100%]
+
+================================================================== tests coverage ==================================================================
+_________________________________________________ coverage: platform win32, python 3.11.9-final-0 __________________________________________________
+
+Name                                       Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------
+src\ticketclassico\__init__.py                 0      0   100%
+src\ticketclassico\carrinho.py                57      0   100%
+src\ticketclassico\checkout_service.py        57      0   100%
+src\ticketclassico\config.py                   7      0   100%
+src\ticketclassico\excecoes.py                22      0   100%
+src\ticketclassico\formatacao.py               3      0   100%
+src\ticketclassico\gateway_simulado.py        10      0   100%
+src\ticketclassico\mercadopago_client.py      25      2    92%   35-36
+src\ticketclassico\modelos.py                115      1    99%   113
+src\ticketclassico\precificacao.py            34      0   100%
+src\ticketclassico\repositorio.py             33      0   100%
+src\ticketclassico\validadores.py             20      0   100%
+src\ticketclassico\web\__init__.py             0      0   100%
+src\ticketclassico\web\app.py                 78      1    99%   114
+src\ticketclassico\web\apresentacao.py        39      0   100%
+------------------------------------------------------------------------
+TOTAL                                        500      4    99%
+============================================================= short test summary info ==============================================================
+XFAIL tests/integration/test_sandbox_mercadopago.py::test_sandbox_oferece_pix - PIX só aparece se a conta tiver chave PIX cadastrada
+XFAIL tests/unit/test_carrinho.py::test_tipos_de_meia_para_pcd[acompanhante-pcd-pendente] - meia do acompanhante de PcD ainda não implementada
+========================================================= 121 passed, 2 xfailed in 11.81s ==========================================================
+(.venv) PS C:\Users\felip\OneDrive\Desktop\ticket-classico>

@@ -1,0 +1,221 @@
+---
+title: TicketClássico - Diagrama de classes
+---
+classDiagram
+    direction LR
+
+    %% ---------- Domínio ----------
+    class Torcedor {
+        <<dataclass>>
+        +nome: str
+        +cpf: str
+        +email: str
+        +data_nascimento: date | None = None
+        +socio: bool = False
+    }
+    class Jogo {
+        <<dataclass>>
+        +id: str
+        +mandante: str
+        +visitante: str
+        +estadio: str
+        +campeonato: str = ""
+        +inicio: datetime
+        +abertura_vendas: datetime
+        +setores: dict~str, Setor~
+        +meias_lei_vendidas: int = 0
+        +/descricao: str
+        +/capacidade_total: int
+        +/lugares_livres: int
+        +/percentual_vendido: int
+        +/limite_meias_lei: int
+        +/meias_lei_disponiveis: int
+        +vendas_abertas(agora: datetime) bool
+    }
+    class Setor {
+        <<dataclass>>
+        +nome: str
+        +preco_inteira: float
+        +capacidade: int
+        +assentos_ocupados: set~int~
+        +assentos_livres() int
+        +reservar_assentos(quantidade: int) list~int~
+        +liberar_assentos(assentos: list~int~) None
+    }
+    class ItemCarrinho {
+        <<dataclass>>
+        +setor: str
+        +tipo: TipoIngresso
+        +quantidade: int
+        +preco_unitario: float
+        +/subtotal: float
+    }
+    class Ingresso {
+        <<dataclass>>
+        +codigo: str
+        +jogo_id: str
+        +setor: str
+        +assento: int
+        +tipo: TipoIngresso
+        +valor: float
+    }
+    class Pedido {
+        <<dataclass>>
+        +id: str
+        +jogo_id: str
+        +cpf_comprador: str
+        +valor_total: float
+        +status: StatusPedido
+        +id_transacao_gateway: str | None = None
+        +ingressos: list~Ingresso~
+        +/quantidade_ingressos: int
+    }
+    class TipoIngresso {
+        <<enumeration>>
+        INTEIRA
+        MEIA_ESTUDANTE
+        MEIA_PCD
+        MEIA_JOVEM_BAIXA_RENDA
+        MEIA_IDOSO
+        +/eh_meia: bool
+        +/conta_na_cota_lei_12933: bool
+        +/rotulo: str
+    }
+    class StatusPedido {
+        <<enumeration>>
+        PAGO
+        AGUARDANDO_PAGAMENTO
+        PAGAMENTO_RECUSADO
+    }
+
+    %% ---------- Serviços ----------
+    class Carrinho {
+        +jogo: Jogo
+        +comprador: Torcedor
+        +repositorio: RepositorioEmMemoria
+        +calculadora: CalculadoraPreco
+        +relogio: Callable~[], datetime~
+        +itens: list~ItemCarrinho~
+        +/quantidade_total: int
+        +/valor_total: float
+        +/vazio: bool
+        +adicionar(nome_setor: str, tipo: TipoIngresso, quantidade: int) ItemCarrinho
+        +remover(nome_setor: str, tipo: TipoIngresso) None
+        -_quantidade_no_carrinho(setor: str | None = None, so_cota: bool = False) int
+    }
+    class CalculadoraPreco {
+        +preco_unitario(preco_inteira: float, tipo: TipoIngresso, socio: bool = False) float
+    }
+    class CheckoutService {
+        +gateway: GatewayPagamento
+        +repositorio: RepositorioEmMemoria
+        +finalizar_compra(carrinho: Carrinho, token_cartao: str, metodo_pagamento: str = "visa", parcelas: int = 1) Pedido
+        -_revalidar(carrinho: Carrinho) None
+        -_liberar(jogo: Jogo, reservas: list~tuple~) None$
+        +comprovante(pedido: Pedido, descricao_jogo: str) str$
+    }
+    class RepositorioEmMemoria {
+        +jogos: dict~str, Jogo~
+        +pedidos: list~Pedido~
+        +adicionar_jogo(jogo: Jogo) None
+        +obter_jogo(jogo_id: str) Jogo | None
+        +listar_jogos() list~Jogo~
+        +salvar_pedido(pedido: Pedido) None
+        +ingressos_comprados(jogo_id: str, cpf: str) int
+    }
+
+    %% ---------- Integração ----------
+    class GatewayPagamento {
+        <<interface>>
+        +criar_pagamento(payload: dict) dict
+    }
+    class MercadoPagoClient {
+        +config: MercadoPagoConfig
+        +criar_pagamento(payload: dict) dict
+        +listar_meios_pagamento() list~dict~
+        -_headers() dict
+    }
+    class GatewaySimulado {
+        +criar_pagamento(payload: dict) dict
+    }
+    class MercadoPagoConfig {
+        <<dataclass>>
+        +base_url: str = $MP_BASE_URL
+        +access_token: str = $MP_ACCESS_TOKEN
+        +timeout: float = 5.0
+    }
+
+    %% ---------- Módulos de funções ----------
+    class precificacao {
+        <<utility>>
+        +calcular_idade(nascimento: date, na_data: date) int
+        +verificar_elegibilidade(tipo: TipoIngresso, nascimento: date | None, data_jogo: date) None
+    }
+    class validadores {
+        <<utility>>
+        +somente_digitos(cpf: str) str
+        +validar_cpf(cpf: str) bool
+        +mascarar_cpf(cpf: str) str
+    }
+    class formatacao {
+        <<utility>>
+        +formatar_brl(valor: float) str
+    }
+    class repositorio {
+        <<utility>>
+        +criar_repositorio_demo(agora: datetime | None = None) RepositorioEmMemoria
+        -_setores(sol: int, sombra: int, cadeira: int) dict~str, Setor~
+        -_ocupar(jogo: Jogo, ocupados: dict~str, int~) Jogo
+    }
+    class gateway_simulado {
+        <<utility>>
+        +gerar_token_simulado(nome_titular: str) str
+    }
+
+    %% ---------- Exceções ----------
+    class Exception
+    class RegraDeVendaError
+    class GatewayIndisponivelError
+    Exception <|-- RegraDeVendaError
+    Exception <|-- GatewayIndisponivelError
+    RegraDeVendaError <|-- CpfInvalidoError
+    RegraDeVendaError <|-- QuantidadeInvalidaError
+    RegraDeVendaError <|-- LimitePorCpfExcedidoError
+    RegraDeVendaError <|-- CotaMeiaEsgotadaError
+    RegraDeVendaError <|-- CapacidadeEsgotadaError
+    RegraDeVendaError <|-- VendasFechadasError
+    RegraDeVendaError <|-- SetorInexistenteError
+    RegraDeVendaError <|-- ElegibilidadeMeiaError
+    RegraDeVendaError <|-- CarrinhoVazioError
+    RegraDeVendaError <|-- AberturaVendasInvalidaError
+
+    %% ---------- Relacionamentos ----------
+    Jogo "1" *-- "1..*" Setor : setores
+    Carrinho "1" *-- "0..*" ItemCarrinho : itens
+    Pedido "1" *-- "0..*" Ingresso : ingressos
+    RepositorioEmMemoria "1" o-- "0..*" Jogo : jogos
+    RepositorioEmMemoria "1" o-- "0..*" Pedido : pedidos
+
+    Carrinho "0..*" --> "1" Jogo : jogo
+    Carrinho "0..*" --> "1" Torcedor : comprador
+    Carrinho "0..*" --> "1" CalculadoraPreco : calculadora
+    Carrinho "0..*" --> "1" RepositorioEmMemoria : repositorio
+    CheckoutService "0..*" --> "1" GatewayPagamento : gateway
+    CheckoutService "0..*" --> "1" RepositorioEmMemoria : repositorio
+    MercadoPagoClient "0..*" --> "1" MercadoPagoConfig : config
+    ItemCarrinho "0..*" --> "1" TipoIngresso : tipo
+    Ingresso "0..*" --> "1" TipoIngresso : tipo
+    Pedido "0..*" --> "1" StatusPedido : status
+
+    MercadoPagoClient ..|> GatewayPagamento
+    GatewaySimulado ..|> GatewayPagamento
+
+    CheckoutService ..> Carrinho : «use»
+    CheckoutService ..> Pedido : «create»
+    CheckoutService ..> formatacao : «use»
+    Carrinho ..> precificacao : «use»
+    Carrinho ..> validadores : «use»
+    repositorio ..> RepositorioEmMemoria : «create»
+
+    note for Jogo "Invariante: abertura_vendas <= inicio - 48 h (Lei 14.597/2023)"
+    note for Carrinho "LIMITE_POR_CPF = 4; cota de meia = 40% da capacidade (Lei 12.933/2013)"

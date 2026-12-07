@@ -1,0 +1,69 @@
+{% from "_componentes.html" import icone %}<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}TicketClássico — ingressos de futebol{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 9a3 3 0 0 0 3-3h20a3 3 0 0 0 3 3v4a3 3 0 0 0 0 6v4a3 3 0 0 0-3 3H6a3 3 0 0 0-3-3v-4a3 3 0 0 0 0-6z' fill='%2310B981'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script>try { var t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.tema = t; } catch (e) {}</script>
+</head>
+<body class="{% block classe_body %}{% endblock %}">
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <header class="topo">
+    <div class="topo-interno">
+      <a class="marca" href="/" aria-label="TicketClássico, página inicial">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9a3 3 0 0 0 3-3h20a3 3 0 0 0 3 3v4a3 3 0 0 0 0 6v4a3 3 0 0 0-3 3H6a3 3 0 0 0-3-3v-4a3 3 0 0 0 0-6z" fill="var(--verde)"/><path d="M12 8v16" stroke="var(--fundo)" stroke-width="2" stroke-dasharray="2 2.5"/><circle cx="20.5" cy="16" r="4" fill="none" stroke="var(--fundo)" stroke-width="2"/></svg>
+        <span>Ticket<b>Clássico</b></span>
+      </a>
+      <form class="busca" role="search" action="/" method="get">
+        <label class="visualmente-oculto" for="busca">Buscar jogo, time ou estádio</label>
+        {{ icone('busca') }}
+        <input id="busca" name="q" type="search" placeholder="Buscar time, estádio ou campeonato" value="{{ request.args.get('q','') }}" autocomplete="off">
+      </form>
+      <nav class="menu" aria-label="Principal">
+        <a href="/#jogos">Jogos</a>
+        <a href="#meia-entrada">Meia-entrada</a>
+        <a href="#ajuda">Ajuda</a>
+      </nav>
+      <button class="botao-tema" type="button" data-alternar-tema aria-label="Alternar entre tema escuro e claro">{{ icone('tema') }}</button>
+    </div>
+  </header>
+
+  <main id="conteudo">{% block conteudo %}{% endblock %}</main>
+
+  <footer class="rodape">
+    <div class="rodape-interno">
+      <section>
+        <p class="marca marca-rodape"><span>Ticket<b>Clássico</b></span></p>
+        <p class="rodape-texto">Venda de ingressos para os jogos do futebol paraibano. Projeto acadêmico da disciplina de Teste de Software (IFPB Campina Grande); os jogos exibidos são fictícios.</p>
+      </section>
+      <section id="meia-entrada" aria-labelledby="titulo-meia">
+        <h2 id="titulo-meia">Meia-entrada</h2>
+        <ul>
+          <li>Estudantes, pessoas com deficiência e jovens de 15 a 29 anos de baixa renda pagam metade (Lei 12.933/2013), dentro da cota de 40% dos ingressos de cada jogo.</li>
+          <li>Pessoas com 60 anos ou mais pagam metade sem depender da cota (Estatuto da Pessoa Idosa, art. 23).</li>
+          <li>Leve o documento que comprova o direito: ele é conferido na catraca.</li>
+        </ul>
+      </section>
+      <section id="ajuda" aria-labelledby="titulo-ajuda">
+        <h2 id="titulo-ajuda">Ajuda</h2>
+        <ul>
+          <li>Cada CPF pode comprar até 4 ingressos por jogo.</li>
+          <li>Pagamento recusado não gera cobrança e devolve os lugares para venda.</li>
+          <li>O comprovante mostra o CPF mascarado, como pede a LGPD.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="titulo-pagamento">
+        <h2 id="titulo-pagamento">Pagamento</h2>
+        <ul class="selos">
+          <li>{{ icone('cartao') }} Cartão de crédito</li>
+          <li class="selo-inativo">PIX (em breve)</li>
+          <li>{{ icone('escudo') }} Processado pelo Mercado Pago</li>
+        </ul>
+      </section>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

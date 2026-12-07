@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_componentes.html" import escudo_svg, icone %}
+{% block classe_body %}pagina-inicio{% endblock %}
+{% block conteudo %}
+
+{% if destaque %}
+{% set j = destaque.jogo %}
+<section class="hero" aria-labelledby="titulo-destaque">
+  <div class="hero-luzes" aria-hidden="true"></div>
+  <div class="hero-gramado" aria-hidden="true"></div>
+  <div class="hero-interno">
+    <p class="selo selo-{{ destaque.situacao.tom }}" data-testid="selo-destaque">{{ destaque.situacao.texto }}</p>
+    <h1 id="titulo-destaque" class="placar">
+      <span class="placar-time placar-mandante">{{ escudo_svg(j.mandante, 96) }}<span class="placar-nome">{{ j.mandante }}</span></span>
+      <span class="placar-x" aria-label="contra">×</span>
+      <span class="placar-time placar-visitante">{{ escudo_svg(j.visitante, 96) }}<span class="placar-nome">{{ j.visitante }}</span></span>
+    </h1>
+    <ul class="hero-detalhes">
+      <li>{{ icone('trofeu') }} {{ j.campeonato or 'Amistoso' }}</li>
+      <li>{{ icone('calendario') }} {{ j.inicio|data_curta }}</li>
+      <li>{{ icone('relogio') }} {{ j.inicio.strftime('%H:%M') }}</li>
+      <li>{{ icone('local') }} {{ j.estadio }}</li>
+    </ul>
+    <div class="hero-acoes">
+      <a class="botao botao-primario botao-grande" href="/jogo/{{ j.id }}">Garantir ingresso</a>
+      <p class="hero-preco">Meia a partir de <strong>{{ destaque.a_partir_de|brl }}</strong></p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section id="jogos" class="secao" aria-labelledby="titulo-jogos">
+  <div class="secao-cabecalho">
+    <h2 id="titulo-jogos">Próximos jogos</h2>
+    <div class="filtros" role="group" aria-label="Filtrar jogos">
+      <div class="chips" data-filtro="campeonato">
+        <button type="button" class="chip" aria-pressed="true" data-valor="">Todos</button>
+        {% for c in campeonatos %}<button type="button" class="chip" aria-pressed="false" data-valor="{{ c }}">{{ c }}</button>{% endfor %}
+      </div>
+      <div class="chips" data-filtro="periodo">
+        <button type="button" class="chip" aria-pressed="true" data-valor="">Qualquer data</button>
+        <button type="button" class="chip" aria-pressed="false" data-valor="7">Próximos 7 dias</button>
+        <button type="button" class="chip" aria-pressed="false" data-valor="30">Próximos 30 dias</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grade-jogos">
+    {% for c in cards %}{% set j = c.jogo %}
+    <article class="card-jogo" data-testid="jogo-{{ j.id }}"
+             data-busca="{{ (j.mandante ~ ' ' ~ j.visitante ~ ' ' ~ j.estadio ~ ' ' ~ j.campeonato)|lower }}"
+             data-campeonato="{{ j.campeonato }}" data-dias="{{ c.dias }}">
+      <div class="card-faixa" aria-hidden="true">
+        {{ escudo_svg(j.mandante, 44) }}<span class="card-x">×</span>{{ escudo_svg(j.visitante, 44) }}
+      </div>
+      <div class="card-corpo">
+        <p class="card-campeonato">{{ j.campeonato or 'Amistoso' }}</p>
+        <h3 class="card-titulo">{{ j.mandante }} <span>×</span> {{ j.visitante }}</h3>
+        <ul class="card-detalhes">
+          <li>{{ icone('calendario') }} {{ j.inicio|data_curta }}, {{ j.inicio.strftime('%H:%M') }}</li>
+          <li>{{ icone('local') }} {{ j.estadio }}</li>
+        </ul>
+        <div class="disponibilidade" data-testid="disponibilidade-{{ j.id }}">
+          <div class="disponibilidade-texto">
+            <span class="selo selo-{{ c.situacao.tom }} selo-pequeno">{{ c.situacao.texto }}</span>
+            <span>{{ j.percentual_vendido }}% vendido</span>
+          </div>
+          <div class="barra" role="progressbar" aria-label="Ingressos vendidos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ j.percentual_vendido }}">
+            <span class="barra-cheia barra-{{ c.situacao.tom }}" style="width: {{ j.percentual_vendido }}%"></span>
+          </div>
+        </div>
+        <div class="card-rodape">
+          <p class="card-preco"><span>Meia a partir de</span> <strong>{{ c.a_partir_de|brl }}</strong></p>
+          {% if j.vendas_abertas(agora) %}
+            <a class="botao botao-primario" href="/jogo/{{ j.id }}">Comprar ingressos</a>
+          {% else %}
+            <span class="botao botao-desativado" aria-disabled="true">Vendas abrem em {{ j.abertura_vendas.strftime('%d/%m às %H:%M') }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="vazio" data-vazio hidden>
+    <p>Nenhum jogo combina com essa busca.</p>
+    <button type="button" class="botao botao-secundario" data-limpar-filtros>Mostrar todos os jogos</button>
+  </div>
+</section>
+{% endblock %}
